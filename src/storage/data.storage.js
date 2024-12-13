@@ -1,0 +1,10 @@
+import { writable } from 'svelte/store';
+export const isUpdate = writable(false);
+export const isLoading = writable(true);
+export const isLoadingFetch = writable(true);
+export const projectList = writable([]);
+export const userList = writable([]);
+export const logList = writable([]);
+export const documentList = writable([]);
+export const selectedProject = writable(null);
+export const userData = writable(null);
