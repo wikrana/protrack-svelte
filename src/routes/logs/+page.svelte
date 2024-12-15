@@ -1,117 +1,104 @@
-<style>
-    .btn-primary{
-        background-color: #113F3F !important;
-    }
-    .btn-info{
-        background-color: #FFC130 !important;
-    }
-    .btn-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .btn-secondary{
-        background-color: #2B686B !important;
-    }
-    .bg-primary{
-        background-color: #113F3F !important;
-    }
-    .primary{
-        color: #113F3F !important;
-    }
-    .text-primary{
-        color: #113F3F !important;
-    }
-    .bg-secondary{
-        background-color: #2B686B !important;
-    }
-    .secondary{
-        color: #2B686B !important;
-    }
-    .text-secondary{
-        color: #2B686B !important;
-    }
-    .bg-info{
-        background-color: #FFC130 !important;
-    }
-    .info{
-        color: #FFC130 !important;
-    }
-    .text-info{
-        color: #FFC130 !important;
-    }
-    .bg-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .info-light{
-        color: #FFEFC4 !important;
-    }
-    .text-info-light{
-        color: #FFEFC4 !important;
-    }
-    .project-card {
-        border: 1px solid #D1D5DB;
-        border-radius: 8px;
-        overflow: hidden;
-        background-color: #ffffff;
-        cursor: pointer;
-    }
-    .project-card-header {
-				max-height: 3rem;
-        white-space: nowrap;
-        overflow: hidden;   /* Hides overflowing text */
-        text-overflow: ellipsis;
-        color: white;
-        padding: 10px 16px;
-        font-size: 14px;
-        font-weight: 600;
-    }
-    .project-card-body {
-        padding: 16px;
-    }
-    @media (max-width: 800px){
-        button{
-            font-size: 12px;
-        }
-    }
-</style>
 <script>
 	import { logList } from '../../storage/data.storage.js';
 	import { onMount } from 'svelte';
-	let logDatas = [];
+	import Icon from '@iconify/svelte';
 
-	onMount(()=>{
-		logDatas = $logList
-	})
+	// Mapping bulan Indonesia
+	const bulanMap = {
+		Januari: 0,
+		Februari: 1,
+		Maret: 2,
+		April: 3,
+		Mei: 4,
+		Juni: 5,
+		Juli: 6,
+		Agustus: 7,
+		September: 8,
+		Oktober: 9,
+		November: 10,
+		Desember: 11
+	};
 
-	let searchQuery = '';
+	// Fungsi parsing tanggal khusus
+	function parseIndonesianDate(dateString, timeString) {
+		const [tanggal, bulan, tahun] = dateString.split(' ');
+		const [jam, menit, detik] = timeString.split(':');
 
-	function search(event) {
-		searchQuery = event.target.value;
-		logDatas = $logList.filter(data => data.aktivitas.toLowerCase().includes(searchQuery.toLowerCase()) ||
-			data.tgl.toLowerCase().includes(searchQuery.toLowerCase()) ||
-			data.user.toLowerCase().includes(searchQuery.toLowerCase())
+		return new Date(
+			parseInt(tahun),
+			bulanMap[bulan],
+			parseInt(tanggal),
+			parseInt(jam),
+			parseInt(menit),
+			parseInt(detik)
 		);
 	}
+
+	// Reactive state variables
+	let logDatas = [];
+	let searchQuery = '';
+	let sortDirection = 'desc'; // default ke tanggal terbaru
+
+	// Initialize data on mount
+	onMount(() => {
+		logDatas = $logList;
+	});
+
+	// Search function
+	function search(event) {
+		searchQuery = event.target.value.toLowerCase();
+		logDatas = $logList.filter(
+			(data) =>
+				data.aktivitas.toLowerCase().includes(searchQuery) ||
+				data.tgl.toLowerCase().includes(searchQuery) ||
+				data.user.toLowerCase().includes(searchQuery)
+		);
+	}
+
+	// Sorting function khusus timestamp
+	function sortByTimestamp() {
+		// Toggle arah sorting
+		sortDirection = sortDirection === 'desc' ? 'asc' : 'desc';
+
+		logDatas = logDatas.sort((a, b) => {
+			const dateA = parseIndonesianDate(a.tgl, a.jam);
+			const dateB = parseIndonesianDate(b.tgl, b.jam);
+
+			// Gunakan operator ternary untuk arah sorting
+			return sortDirection === 'desc' ? dateB - dateA : dateA - dateB;
+		});
+
+		// Force reactivity
+		logDatas = [...logDatas];
+	}
+
+	// Determine sort icon
+	function getSortIcon() {
+		return sortDirection === 'desc' ? 'mdi:arrow-down' : 'mdi:arrow-up';
+	}
 </script>
-<div class="container-fluid overflow-hidden p-lg-5">
+
+<div class="container-fluid overflow-hidden p-4 ps-5">
 	<div class="col-lg-3">
 		<div class="container text-center p-0 pe-3 overflow-hidden">
 			<div class="row align-items-center">
-				<!-- Icon -->
-				<div class="col-auto text-start pt-2 text-center">
-					<h1><img src="image/log.png" style="height: 5rem;width: 5rem" alt="Maps Icon"><b>Log Project</b></h1>
+				<!-- Header -->
+				<div class="col-auto text-start text-center">
+					<h1>
+						<img src="image/log.png" style="height: 5rem;width: 5rem" alt="Log Icon" />
+						<b>Log</b>
+					</h1>
 				</div>
-				<!-- Button -->
-				<div class="col d-flex justify-content-end">
-					<button type="button" id="modal-open" data-bs-toggle="modal" data-bs-target="#exampleModal"
-									class="visually-hidden">
-					</button>
-					<button type="button" id="modal-open-progress" data-bs-toggle="modal" data-bs-target="#modal-progress"
-									class="visually-hidden">
-					</button>
-				</div>
+
+				<!-- Search Input -->
 				<div class="input-group form-control container-fluid mb-3 ms-2">
-					<img src="image/search-normal.png" class="h-50 pt-1">
-					<input type="text" class="form-control border-0 " placeholder="Search logs" on:change={search}/>
+					<img src="image/search-normal.png" class="h-50 pt-1" alt="Search" />
+					<input
+						type="text"
+						class="form-control border-0"
+						placeholder="Search logs"
+						on:input={search}
+					/>
 				</div>
 			</div>
 		</div>
@@ -124,9 +111,14 @@
 				</div>
 				<div class="project-card-body">
 					<div class="d-flex container-fluid justify-content-between align-items-center mb-2">
-						<div class="d-flex container-fluid justify-content-between align-items-center" style="margin-left: -1.5rem;">
+						<div
+							class="d-flex container-fluid justify-content-between align-items-center"
+							style="margin-left: -1.5rem;"
+						>
 							<span class="text-primary"><b>{log.user}</b></span>
-							<span class="text-gray text-end" style="margin-right:-2.5rem; color: #495057">{log.tgl} {log.jam}</span>
+							<span class="text-gray text-end" style="margin-right:-2.5rem; color: #495057"
+								>{log.tgl} {log.jam}</span
+							>
 						</div>
 					</div>
 				</div>
@@ -134,26 +126,129 @@
 		{/each}
 	</div>
 
+	<!-- Desktop View -->
 	<div class="row overflow-hidden mobile-view-gone">
-		<div class="col-9 mt-5">
+		<div class="col-9 mt-2">
 			<table class="table">
-				<thead >
-				<tr>
-					<th class="bg-primary text-white" style="border-top-left-radius: 0.5rem" scope="col">TimeStamp</th>
-					<th class="bg-primary text-white" scope="col">User</th>
-					<th class="bg-primary text-white" style="border-top-right-radius: 0.5rem; max-width: 2rem" scope="col">Aktivitas</th>
-				</tr>
+				<thead>
+					<tr>
+						<!-- Timestamp Column -->
+						<th
+							class="bg-primary sortable"
+							style="border-top-left-radius: 0.5rem; color: #FFEFC4 !important"
+							on:click={sortByTimestamp}
+						>
+							<div class="d-flex justify-content-between align-items-center">
+								Timestamp
+								<Icon icon={getSortIcon()} />
+							</div>
+						</th>
+
+						<!-- User Column -->
+						<th class="bg-primary text-white" style="color: #FFEFC4 !important"> User </th>
+
+						<!-- Activity Column -->
+						<th
+							class="bg-primary text-white"
+							style="border-top-right-radius: 0.5rem; color: #FFEFC4 !important"
+						>
+							Aktivitas
+						</th>
+					</tr>
 				</thead>
 				<tbody>
-				{#each logDatas as log}
-					<tr>
-						<td>{log.tgl} {log.jam}</td>
-						<td>{log.user}</td>
-						<td>{log.aktivitas}</td>
-					</tr>
-				{/each}
+					{#each logDatas as log}
+						<tr>
+							<td class="p-3">{log.tgl} {log.jam}</td>
+							<td>{log.user}</td>
+							<td>{log.aktivitas}</td>
+						</tr>
+					{/each}
 				</tbody>
 			</table>
 		</div>
 	</div>
 </div>
+
+<style>
+	.sortable {
+		cursor: pointer;
+		user-select: none;
+	}
+	.sortable:hover {
+		background-color: #0f3b3b !important;
+	}
+	.btn-primary {
+		background-color: #113f3f !important;
+	}
+	.btn-info {
+		background-color: #ffc130 !important;
+	}
+	.btn-info-light {
+		background-color: #ffefc4 !important;
+	}
+	.btn-secondary {
+		background-color: #2b686b !important;
+	}
+	.bg-primary {
+		background-color: #113f3f !important;
+	}
+	.primary {
+		color: #113f3f !important;
+	}
+	.text-primary {
+		color: #113f3f !important;
+	}
+	.bg-secondary {
+		background-color: #2b686b !important;
+	}
+	.secondary {
+		color: #2b686b !important;
+	}
+	.text-secondary {
+		color: #2b686b !important;
+	}
+	.bg-info {
+		background-color: #ffc130 !important;
+	}
+	.info {
+		color: #ffc130 !important;
+	}
+	.text-info {
+		color: #ffc130 !important;
+	}
+	.bg-info-light {
+		background-color: #ffefc4 !important;
+	}
+	.info-light {
+		color: #ffefc4 !important;
+	}
+	.text-info-light {
+		color: #ffefc4 !important;
+	}
+	.project-card {
+		border: 1px solid #d1d5db;
+		border-radius: 8px;
+		overflow: hidden;
+		background-color: #ffffff;
+		cursor: pointer;
+	}
+	.project-card-header {
+		max-height: 3rem;
+		white-space: nowrap;
+		overflow: hidden; /* Hides overflowing text */
+		text-overflow: ellipsis;
+		color: white;
+		padding: 10px 16px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+	.project-card-body {
+		padding: 16px;
+	}
+	@media (max-width: 800px) {
+		button {
+			font-size: 12px;
+		}
+	}
+</style>

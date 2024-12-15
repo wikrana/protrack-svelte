@@ -1,7 +1,12 @@
 <script>
 	export const prerender = true;
 
-	import { isLoadingFetch, projectList, selectedProject, userData } from '../../storage/data.storage.js';
+	import {
+		isLoadingFetch,
+		projectList,
+		selectedProject,
+		userData
+	} from '../../storage/data.storage.js';
 	import { onMount } from 'svelte';
 	import { projectService } from '../../service/project.service.js';
 	import { goto } from '$app/navigation';
@@ -21,95 +26,24 @@
 				selectedProject.set(response[0] ?? null);
 				isLoadingFetch.set(false);
 			}
-		}catch (e) {
+		} catch (e) {
 			isLoadingFetch.set(false);
 			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_FETCH_ERROR, e);
 		}
 	}
 
-	async function handleLogout(){
+	async function handleLogout() {
 		authService.logout();
 		await alertService.makeSuccessAlert(Messages.indonesian.LOGOUT_SUCCESS);
 		await goto('/login');
-	};
+	}
 </script>
-<style>
-    .bg-primary{
-        background-color: #113F3F !important;
-    }
-    .primary{
-        color: #113F3F !important;
-    }
-    .text-primary{
-        color: #113F3F !important;
-    }
-    .bg-secondary{
-        background-color: #2B686B !important;
-    }
-    .secondary{
-        color: #2B686B !important;
-    }
-    .text-secondary{
-        color: #2B686B !important;
-    }
-    .bg-info{
-        background-color: #FFC130 !important;
-    }
-    .btn-primary{
-        background-color: #113F3F !important;
-    }
-    .btn-info{
-        background-color: #FFC130 !important;
-    }
-    .btn-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .btn-secondary{
-        background-color: #2B686B !important;
-    }
-    .info{
-        color: #FFC130 !important;
-    }
-    .text-info{
-        color: #FFC130 !important;
-    }
-    .bg-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .info-light{
-        color: #FFEFC4 !important;
-    }
-    .text-info-light{
-        color: #FFEFC4 !important;
-    }
-    .navbar-brand img {
-        height: 2.5rem; /* Adjust as needed for the logo */
-    }
-    .nav-link {
-        font-weight: bold;
-        position: relative;
-    }
 
-    .nav-link.active {
-        color: #f7c02b !important; /* Highlighted yellow for active link */
-    }
-
-    .nav-link.active::after {
-        content: '';
-        position: absolute;
-        bottom: -0.6rem;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background-color: #f7c02b; /* Yellow underline */
-    }
-
-    .btn-danger {
-        border: none;
-    }
-</style>
 {#if $isLoadingFetch}
-	<div class="d-flex justify-content-center align-items-center container-fluid bg-white overflow-hidden" style="min-height: 100vh; min-width: 100vw">
+	<div
+		class="d-flex justify-content-center align-items-center container-fluid bg-white overflow-hidden"
+		style="min-height: 100vh; min-width: 100vw"
+	>
 		<div class="spinner-border text-primary" role="status">
 			<span class="sr-only"></span>
 		</div>
@@ -117,9 +51,19 @@
 {:else}
 	<main class="min-vh-100 overflow-hidden">
 		<div class="container-fluid p-0 overflow-hidden">
-			<nav class="navbar navbar-expand-lg navbar-dark px-5 gap-2 py-0 bg-primary pt-1" style="height: 4rem">
-				<a class="btn btn-primary desktop-view-gone m-0 p-0" style="position: absolute;left: 1rem" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
-					<img src="image/menu.png">
+			<nav
+				class="navbar navbar-expand-lg navbar-dark px-5 gap-2 py-0 bg-primary pt-1"
+				style="height: 4rem"
+			>
+				<a
+					class="btn btn-primary desktop-view-gone m-0 p-0"
+					style="position: absolute;left: 1rem"
+					data-bs-toggle="offcanvas"
+					href="#offcanvasExample"
+					role="button"
+					aria-controls="offcanvasExample"
+				>
+					<img src="image/menu.png" />
 				</a>
 				<a class="navbar-brand" href="/authenticated">
 					<img src="image/Frame 8.png" alt="Brand Logo" />
@@ -128,32 +72,35 @@
 					<!-- Navbar Links -->
 					<ul class="navbar-nav me-auto gap-4">
 						<li class="nav-item">
-							<a
-								class="nav-link active" href="/authenticated">Projects</a>
+							<a class="nav-link active" href="/authenticated">Projects</a>
 						</li>
 						<li class="nav-item">
 							<a
 								class="nav-link
-								{!$userData.role.includes('admin') ? 'visually-hidden':''}"
-								 href="/user"
-							>Users</a>
+								{!$userData.role.includes('admin') ? 'visually-hidden' : ''}"
+								href="/user">Users</a
+							>
 						</li>
 					</ul>
 
 					<!-- Right-aligned Dropdown -->
 					<ul class="navbar-nav ms-auto">
 						<li class="nav-item dropdown me-5">
-							<a class="nav-link dropdown-toggle text-info-light" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Hi, {$userData.name}!</a>
+							<a
+								class="nav-link dropdown-toggle text-info-light"
+								data-bs-toggle="dropdown"
+								href="#"
+								role="button"
+								aria-expanded="false">Hi, {$userData.name}!</a
+							>
 							<ul class="dropdown-menu m-0 bg-danger p-0">
 								<li>
 									<button
 										on:click={handleLogout}
-										class="btn btn-danger text-start d-flex align-items-center container-fluid m-0 " style="min-height: 100%; padding: 0.5rem 1rem;">
-										<img
-											src="image/logout.png"
-											alt="Edit Icon"
-											class="new-project-icon me-2"
-										>
+										class="btn btn-danger text-start d-flex align-items-center container-fluid m-0"
+										style="min-height: 100%; padding: 0.5rem 1rem;"
+									>
+										<img src="image/logout.png" alt="Edit Icon" class="new-project-icon me-2" />
 										Log Out
 									</button>
 								</li>
@@ -175,9 +122,19 @@
 			<slot />
 		</div>
 	</main>
-	<div class="offcanvas offcanvas-start bg-primary text-white" style="max-width: 75vw" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+	<div
+		class="offcanvas offcanvas-start bg-primary text-white"
+		style="max-width: 75vw"
+		tabindex="-1"
+		id="offcanvasExample"
+		aria-labelledby="offcanvasExampleLabel"
+	>
 		<div class="offcanvas-header">
-			<h5 class="offcanvas-title container-fluid d-flex justify-content-between align-items-center" style="font-size: 1rem" id="offcanvasExampleLabel">
+			<h5
+				class="offcanvas-title container-fluid d-flex justify-content-between align-items-center"
+				style="font-size: 1rem"
+				id="offcanvasExampleLabel"
+			>
 				<img src="image/Frame 8.png" alt="Brand Logo" class="m-0 p-0" />
 				<span class="ms-auto">Hi, {$userData.name}!</span>
 			</h5>
@@ -186,43 +143,118 @@
 			<div>
 				<ul class="navbar-nav me-auto gap-4">
 					<li class="nav-item">
-						<a href="/authenticate" class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
-										style="padding: 0.5rem 1rem; width: 65vw;">
+						<a
+							href="/authenticate"
+							class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
+							style="padding: 0.5rem 1rem; width: 65vw; hover: none"
+						>
 							<img
-								src="image/menu.png"
+								src="image/clipboard-text.png"
 								alt="Edit Icon"
 								class="new-project-icon me-2 text-primary"
-							>
-							<b>Project</b>
+							/>
+							<b class="text-item">Project</b>
 						</a>
 					</li>
 					<li class="nav-item">
 						<a
 							href="/user"
 							class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
-										style="padding: 0.5rem 1rem; width: 65vw; ">
-							<img
-								src="image/profile-2user.png"
-								alt="Edit Icon"
-								class="new-project-icon me-2"
-							>
+							style="padding: 0.5rem 1rem; width: 65vw; "
+						>
+							<img src="image/profile-2user.png" alt="Edit Icon" class="new-project-icon me-2" />
 							<b>Users</b>
 						</a>
 					</li>
 				</ul>
-				<button class="btn btn-danger text-start d-flex align-items-center m-0 "
-								style="padding: 0.5rem 1rem; width: 65vw; position: absolute; bottom: 1rem"
-								on:click={handleLogout}
+				<button
+					class="btn btn-danger text-start d-flex align-items-center m-0"
+					style="padding: 0.5rem 1rem; width: 65vw; position: absolute; bottom: 1rem"
+					on:click={handleLogout}
 				>
-					<img
-						src="image/logout.png"
-						alt="Edit Icon"
-						class="new-project-icon me-2"
-					>
+					<img src="image/logout.png" alt="Edit Icon" class="new-project-icon me-2" />
 					Log Out
 				</button>
 			</div>
-
 		</div>
 	</div>
 {/if}
+
+<style>
+	.bg-primary {
+		background-color: #113f3f !important;
+	}
+	.primary {
+		color: #113f3f !important;
+	}
+	.text-primary {
+		color: #113f3f !important;
+	}
+	.bg-secondary {
+		background-color: #2b686b !important;
+	}
+	.secondary {
+		color: #2b686b !important;
+	}
+	.text-secondary {
+		color: #2b686b !important;
+	}
+	.bg-info {
+		background-color: #ffc130 !important;
+	}
+	.btn-primary {
+		background-color: #113f3f !important;
+	}
+	.btn-info {
+		background-color: #ffc130 !important;
+	}
+	.btn-info-light {
+		background-color: #ffefc4 !important;
+	}
+	.btn-secondary {
+		background-color: #2b686b !important;
+	}
+	.info {
+		color: #ffc130 !important;
+	}
+	.text-info {
+		color: #ffc130 !important;
+	}
+	.bg-info-light {
+		background-color: #ffefc4 !important;
+	}
+	.info-light {
+		color: #ffefc4 !important;
+	}
+	.text-info-light {
+		color: #ffefc4 !important;
+	}
+	.navbar-brand img {
+		height: 2.5rem; /* Adjust as needed for the logo */
+	}
+	.nav-link {
+		font-weight: bold;
+		position: relative;
+	}
+
+	.nav-link.active {
+		color: #f7c02b !important; /* Highlighted yellow for active link */
+	}
+
+	.nav-link.active::after {
+		content: '';
+		position: absolute;
+		bottom: -0.6rem;
+		left: 0;
+		width: 100%;
+		height: 4px;
+		background-color: #f7c02b; /* Yellow underline */
+	}
+
+	.btn-danger {
+		border: none;
+	}
+	.nav-item:hover {
+		color: #000000 !important;
+	}
+</style>
