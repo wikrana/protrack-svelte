@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 /* Primary Color Classes */
 .bg-primary {
 	background-color: #113f3f !important;
@@ -58,7 +60,7 @@
 
 /* Navbar and Link Styles */
 .navbar-brand img {
-	height: 2.5rem !important; /* Adjust as needed for the logo */
+	height: 2.5rem !important;
 }
 .nav-link {
 	font-weight: bold !important;
@@ -66,7 +68,7 @@
 }
 
 .nav-link.active {
-	color: #f7c02b !important; /* Highlighted yellow for active link */
+	color: #f7c02b !important;
 }
 
 .nav-link.active::after {
@@ -76,7 +78,7 @@
 	left: 0 !important;
 	width: 100% !important;
 	height: 4px !important;
-	background-color: #f7c02b !important; /* Yellow underline */
+	background-color: #f7c02b !important;
 }
 
 /* General Button Styles */
@@ -84,7 +86,7 @@
 	border: none !important;
 }
 .btn {
-	white-space: normal !important; /* Allows text to wrap */
+	white-space: normal !important;
 }
 
 /* Project Card Styles */
@@ -148,9 +150,58 @@ iframe {
 	color: #a59c9c !important;
 }
 
+/* Form Controls */
+.form-control:focus, input:focus {
+	outline: none !important;
+	box-shadow: none !important;
+	border-color: transparent !important;
+}
+.form-control::placeholder, input::placeholder {
+	color: #a59c9c !important;
+	opacity: 1 !important;
+}
 
+/* Rounded Borders */
+.rounded {
+	border-radius: 0.5rem !important;
+}
 
-/* Responsive Styles */
+/* Progress Bar */
+.progress-bar {
+	transition: width 2s ease-in-out !important;
+	background-color: #ffc130 !important;
+}
+.progress-text {
+	font-weight: 600 !important;
+	color: #113f3f !important;
+}
+
+/* Circle Progress */
+.circle-progress {
+	position: relative !important;
+	transition: width 2s ease-in-out !important;
+	width: 5rem !important;
+	height: 5rem !important;
+	background: conic-gradient(#ffc130 0%, #ffc130 var(--percentage, 0%), #ffefc4 var(--percentage, 0%)) !important;
+	border-radius: 100% !important;
+}
+.circle-progress .inner-circle {
+	position: absolute !important;
+	width: 70% !important;
+	height: 70% !important;
+	background: #fff !important;
+	top: 15% !important;
+	left: 15% !important;
+	border-radius: 50% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	font-size: 1rem !important;
+	font-weight: bold !important;
+	color: #495057 !important;
+}
+
+/* Mobile Specific Styles */
 @media (max-width: 800px) {
 	button {
 		font-size: 12px !important;
@@ -168,5 +219,24 @@ iframe {
 		height: 100vh !important;
 		width: 100vw !important;
 		margin: 0 !important;
+	}
+	.mobile-view-gone {
+		display: none !important;
+	}
+	.text-sm-mobile {
+		font-size: 0.8rem !important;
+	}
+	body {
+		font-size: 0.8rem !important;
+	}
+	.form-control::placeholder, input::placeholder {
+		font-size: 0.7rem !important;
+	}
+}
+
+/* Desktop Specific Styles */
+@media (min-width: 800px) {
+	.desktop-view-gone {
+		display: none !important;
 	}
 }

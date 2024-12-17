@@ -9,6 +9,9 @@ const config = {
 		adapter: adapter({
 			fallback: 'index.html', // Fallback page for dynamic routes
 		}),
+		prerender: {
+			entries: [] // Disable prerendering entirely
+		},
 		paths: {
 			base: '', // Leave empty if deploying to the root of the domain
 		},

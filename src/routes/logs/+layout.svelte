@@ -1,5 +1,4 @@
 <script>
-	export const prerender = true;
 	import { isLoadingFetch, logList, userData, selectedProject } from '../../storage/data.storage.js';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';

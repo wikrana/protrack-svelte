@@ -1,5 +1,4 @@
 <script>
-	export const prerender = true;
 	import { isLoading } from '../storage/data.storage.js';
 	import { userData } from '../storage/data.storage.js';
 	import { authService } from '../service/auth.service.js';

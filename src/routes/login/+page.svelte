@@ -1,5 +1,4 @@
 <script>
-	export const prerender = true;
 	import Icon from '@iconify/svelte';
 	import { alertService } from '../../service/alert.service.js';
 	import { authService } from '../../service/auth.service.js';

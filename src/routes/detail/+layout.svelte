@@ -1,5 +1,4 @@
 <script>
-	export const prerender = true;
 	import { goto } from '$app/navigation';
 	import { isUpdate, projectList, selectedProject, userData } from '../../storage/data.storage.js';
 	import { convertToIndonesianDate } from '../../helper/date.helper.js';

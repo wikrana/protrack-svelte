@@ -1,6 +1,4 @@
 <script>
-	export const prerender = true;
-
 	import {
 		isLoadingFetch,
 		projectList,
