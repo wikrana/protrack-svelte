@@ -1,7 +1,6 @@
 <script>
 	export const prerender = true;
 	import Icon from '@iconify/svelte';
-	import { Messages } from '../../messages/messages.js';
 	import { alertService } from '../../service/alert.service.js';
 	import { authService } from '../../service/auth.service.js';
 	import { goto } from '$app/navigation';
@@ -29,79 +28,13 @@
 				await goto('/login');
 			}
 		}catch (e) {
-			await alertService.makeErrorAlert(Messages.indonesian.LOGIN_INVALID, e);
+			await alertService.makeErrorAlert(e);
 		}
 		finally {
 			isLoginProgress = false;
 		}
 	};
 </script>
-<style>
-    .btn-primary{
-        background-color: #113F3F !important;
-    }
-    .btn-info{
-        background-color: #FFC130 !important;
-    }
-    .btn-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .btn-secondary{
-        background-color: #2B686B !important;
-    }
-    .bg-primary{
-        background-color: #113F3F !important;
-    }
-    .primary{
-        color: #113F3F !important;
-    }
-    .text-primary{
-        color: #113F3F !important;
-    }
-    .bg-secondary{
-        background-color: #2B686B !important;
-    }
-    .secondary{
-        color: #2B686B !important;
-    }
-    .text-secondary{
-        color: #2B686B !important;
-    }
-    .bg-info{
-        background-color: #FFC130 !important;
-    }
-    .info{
-        color: #FFC130 !important;
-    }
-    .text-info{
-        color: #FFC130 !important;
-    }
-    .bg-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .info-light{
-        color: #FFEFC4 !important;
-    }
-    .text-info-light{
-        color: #FFEFC4 !important;
-    }
-    @media (max-width: 800px){
-        .gone{
-            display: none;
-						height: 0;
-						background-color: transparent;
-        }
-        .mobile-bg{
-            background-image: url('bg.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            height: 100vh; /* Full viewport height */
-            width: 100vw; /* Full viewport width */
-            margin: 0; /* Remove default margin for full-page background */
-        }
-    }
-</style>
 
 <div
 	class="d-flex justify-content-center align-items-center bg-primary overflow-hidden w-100 h-100 min-vh-100 mobile-bg"
@@ -155,16 +88,8 @@
 							</button>
 						</div>
 					</div>
-
-					<!-- Terms and Privacy -->
-					<div class="text-center mb-3">
-						<small class="text-muted">
-							I agree to Platform's <a class="text-primary">Terms of Service</a> and{' '}
-							<a class="text-primary">Privacy Policy</a>.
-						</small>
-					</div>
 					<!-- Login Button -->
-					<div class="input-group bg-primary form-control d-flex justify-content-center align-items-center p-0 rounded">
+					<div class="input-group bg-primary form-control d-flex justify-content-center align-items-center p-0 rounded mt-5">
 						<button class="btn btn-primary w-100 rounded p-3 {isLoginProgress ? 'visually-hidden' : ''}" on:click={handleLogin}><b class="text-sm-mobile">Login</b></button>
 						<div class="{isLoginProgress ? '' : 'visually-hidden'} p-2">
 							<div class="spinner-border rounded-circle text-white" role="status">
@@ -177,4 +102,3 @@
 		</div>
 	</div>
 </div>
-

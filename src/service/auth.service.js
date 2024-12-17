@@ -11,7 +11,6 @@ class AuthService {
 		}
 	}
 	async decodeToken(){
-		try {
 			const token = tokenService.getToken();
 			console.log(token);
 			if (!token) {
@@ -36,10 +35,7 @@ class AuthService {
 				phone: user.phone,
 				token:token
 			};
-		} catch (error) {
-			console.error('Token decode error:', error.message);
-			throw error;
-		}
+
 	};
 	logout(){
 		try {
@@ -52,7 +48,6 @@ class AuthService {
 	async login(userData){
 		const {phone, password} = userData;
 		console.log(phone, password);
-		try {
 			const response = await fetch(`${BASE_URL}/auth/login`, {
 				method: 'POST',
 				headers: {
@@ -61,18 +56,17 @@ class AuthService {
 				body: JSON.stringify({ phone, password }),
 			});
 			const resp = await response.json();
+			if (!response.ok){
+				throw new Error(resp.meta.message);
+			}
 			const data = resp.data;
-			if (data.token){
+			if (data){
 				tokenService.saveToken(data.token);
 				return resp.meta.message;
 			}
 			else {
 				throw new Error(resp.meta.message);
 			}
-		} catch (error) {
-			console.error('Login error:', error);
-			throw error;
 		}
-	}
 }
 export const authService = new AuthService();

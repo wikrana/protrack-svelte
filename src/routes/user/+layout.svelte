@@ -20,7 +20,7 @@
 			}
 		}catch (e) {
 			isLoadingFetch.set(false);
-			await alertService.makeErrorAlert(Messages.indonesian.USER_LIST_FETCH_ERROR, e);
+			await alertService.makeErrorAlert(e);
 		}
 	}
 
@@ -30,81 +30,6 @@
 		await goto('/login');
 	}
 </script>
-<style>
-    .bg-primary{
-        background-color: #113F3F !important;
-    }
-    .primary{
-        color: #113F3F !important;
-    }
-    .text-primary{
-        color: #113F3F !important;
-    }
-    .bg-secondary{
-        background-color: #2B686B !important;
-    }
-    .secondary{
-        color: #2B686B !important;
-    }
-    .text-secondary{
-        color: #2B686B !important;
-    }
-    .bg-info{
-        background-color: #FFC130 !important;
-    }
-    .btn-primary{
-        background-color: #113F3F !important;
-    }
-    .btn-info{
-        background-color: #FFC130 !important;
-    }
-    .btn-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .btn-secondary{
-        background-color: #2B686B !important;
-    }
-    .info{
-        color: #FFC130 !important;
-    }
-    .text-info{
-        color: #FFC130 !important;
-    }
-    .bg-info-light{
-        background-color: #FFEFC4 !important;
-    }
-    .info-light{
-        color: #FFEFC4 !important;
-    }
-    .text-info-light{
-        color: #FFEFC4 !important;
-    }
-    .navbar-brand img {
-        height: 2.5rem; /* Adjust as needed for the logo */
-    }
-    .nav-link {
-        font-weight: bold;
-        position: relative;
-    }
-
-    .nav-link.active {
-        color: #f7c02b !important; /* Highlighted yellow for active link */
-    }
-
-    .nav-link.active::after {
-        content: '';
-        position: absolute;
-        bottom: -0.6rem;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background-color: #f7c02b; /* Yellow underline */
-    }
-
-    .btn-danger {
-        border: none;
-    }
-</style>
 {#if $isLoadingFetch}
 	<div class="d-flex justify-content-center align-items-center container-fluid bg-white overflow-hidden" style="min-height: 100vh; min-width: 100vw">
 		<div class="spinner-border text-primary" role="status">
@@ -116,7 +41,7 @@
 		<div class="container-fluid p-0 overflow-hidden">
 			<nav class="navbar navbar-expand-lg navbar-dark px-5 gap-2 py-0 bg-primary pt-1" style="height: 4rem">
 				<a class="btn btn-primary desktop-view-gone m-0 p-0" style="position: absolute;left: 1rem" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
-					<img src="image/menu.png">
+					<img src="image/menu.png" alt="menu">
 				</a>
 				<a class="navbar-brand" href="/authenticated">
 					<img src="image/Frame 8.png" alt="Brand Logo" />
@@ -186,7 +111,7 @@
 						<a href="/authenticated" class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
 							 style="padding: 0.5rem 1rem; width: 65vw;">
 							<img
-								src="image/menu.png"
+								src="image/clipboard-text.png"
 								alt="Edit Icon"
 								class="new-project-icon me-2 text-primary"
 							>
@@ -194,7 +119,7 @@
 						</a>
 					</li>
 					<li class="nav-item">
-						<button class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
+						<a class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
 										style="padding: 0.5rem 1rem; width: 65vw; ">
 							<img
 								src="image/profile-2user.png"
@@ -202,7 +127,7 @@
 								class="new-project-icon me-2"
 							>
 							<b>Users</b>
-						</button>
+						</a>
 					</li>
 				</ul>
 				<button class="btn btn-danger text-start d-flex align-items-center m-0 "

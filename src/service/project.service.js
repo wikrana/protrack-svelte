@@ -4,7 +4,6 @@ import { Messages } from '../messages/messages.js';
 
 class ProjectService {
 	async fetchProjects() {
-		try {
 			const token = tokenService.getToken();
 			const response = await fetch(`${BASE_URL}/project/lists`, {
 				headers: {
@@ -17,13 +16,8 @@ class ProjectService {
 			} else {
 				throw new Error(data.meta.message || Messages.indonesian.PROJECT_LIST_FETCH_ERROR);
 			}
-		} catch (error) {
-			console.error('Fetch projects error:', error);
-			throw error;
-		}
 	};
 	async createProjects(formData) {
-		try {
 			const token = tokenService.getToken();
 			const response = await fetch(`${BASE_URL}/project/create`, {
 				headers: {
@@ -38,13 +32,8 @@ class ProjectService {
 			} else {
 				throw new Error(data.meta.message || Messages.indonesian.PROJECT_LIST_CREATE_ERROR);
 			}
-		} catch (error) {
-			console.error('Fetch projects error:', error);
-			throw error;
-		}
 	};
 	async updateProjects(formData, id) {
-		try {
 			const token = tokenService.getToken();
 			const response = await fetch(`${BASE_URL}/project/update/${id}`, {
 				headers: {
@@ -59,13 +48,8 @@ class ProjectService {
 			} else {
 				throw new Error(data.meta.message || Messages.indonesian.PROJECT_LIST_CREATE_ERROR);
 			}
-		} catch (error) {
-			console.error('Fetch projects error:', error);
-			throw error;
-		}
 	};
 	async updateProgress(body, id) {
-		try {
 			const token = tokenService.getToken();
 			const response = await fetch(`${BASE_URL}/project/progress/${id}`, {
 				headers: {
@@ -80,13 +64,8 @@ class ProjectService {
 			} else {
 				throw new Error(data.meta.message || Messages.indonesian.PROJECT_LIST_CREATE_ERROR);
 			}
-		} catch (error) {
-			console.error('Fetch projects error:', error);
-			throw error;
-		}
 	};
 	async deleteProjectData(projectId) {
-		try {
 			const token = tokenService.getToken();
 			const response = await fetch(`${BASE_URL}/project/delete/${projectId}`, {
 				method: 'DELETE',
@@ -100,10 +79,6 @@ class ProjectService {
 			} else {
 				return new Error(data.meta.message || 'Failed to delete project');
 			}
-		} catch (error) {
-			console.error('Delete project error:', error);
-			throw error;
-		}
 	};
 }
 export const projectService = new ProjectService();

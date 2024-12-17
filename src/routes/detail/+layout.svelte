@@ -32,7 +32,7 @@
 			console.log('File selected:', aoi);
 		} else {
 			aoi = null;
-			alertService.makeErrorAlert('Error file', Messages.indonesian.ZIP_ERROR);
+			alertService.makeErrorAlert(Messages.indonesian.ZIP_ERROR);
 		}
 	}
 	function handleFileChangeRencana(event) {
@@ -45,7 +45,7 @@
 			console.log('File selected:', rencana);
 		} else {
 			rencana = null;
-			alertService.makeErrorAlert('Error file', Messages.indonesian.ZIP_ERROR);
+			alertService.makeErrorAlert(Messages.indonesian.ZIP_ERROR);
 			alert('Please select a valid ZIP file.');
 		}
 	}
@@ -68,7 +68,7 @@
 				selectedProject.set(response[0] ?? null);
 			}
 		} catch (e) {
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_FETCH_ERROR, e);
+			await alertService.makeErrorAlert(e);
 		}
 	}
 	async function handleSubmit(event) {
@@ -90,7 +90,7 @@
 			isLoadingProgress = false;
 			document.getElementById('closeBtn3').click();
 			console.error('Fetch error:', error);
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_UPDATE_ERROR, error);
+			await alertService.makeErrorAlert(error);
 		}
 	}
 	async function handleDelete() {
@@ -102,7 +102,7 @@
 		} catch (error) {
 			document.getElementById('closeBtn3').click();
 			console.error('Fetch error:', error);
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_CREATE_ERROR, error);
+			await alertService.makeErrorAlert(error);
 		}
 	}
 </script>
@@ -119,6 +119,7 @@
 	<div class="project-card-header" style="margin-top: -0.4rem; font-size: 0.75rem; ">
 		<div class="container-fluid d-flex align-items-center justify-content-between">
 			<img
+				alt="back"
 				on:click={goto('/authenticated')}
 				src="image/arrow-left.png"
 				style="margin-left: -1rem;margin-right: 0.5rem"
@@ -127,6 +128,7 @@
 				{$selectedProject.project_name}
 			</p>
 			<img
+				alt="edit"
 				on:click={handleUpdating}
 				src="image/setting-2.png"
 				class="h-50 ms-auto"
@@ -311,63 +313,3 @@
 	</form>
 </div>
 
-<style>
-	.btn-primary {
-		background-color: #113f3f !important;
-	}
-	.btn-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.btn-secondary {
-		background-color: #2b686b !important;
-	}
-	.project-card-header {
-		background-color: #113f3f;
-		white-space: nowrap;
-		overflow: hidden; /* Hides overflowing text */
-		text-overflow: ellipsis;
-		color: white;
-		padding: 10px 16px;
-		font-size: 14px;
-		font-weight: 600;
-	}
-	.bg-primary {
-		background-color: #113f3f !important;
-	}
-	.primary {
-		color: #113f3f !important;
-	}
-	.text-primary {
-		color: #113f3f !important;
-	}
-	.bg-secondary {
-		background-color: #2b686b !important;
-	}
-	.secondary {
-		color: #2b686b !important;
-	}
-	.text-secondary {
-		color: #2b686b !important;
-	}
-	.bg-info {
-		background-color: #ffc130 !important;
-	}
-	.info {
-		color: #ffc130 !important;
-	}
-	.text-info {
-		color: #ffc130 !important;
-	}
-	.bg-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.info-light {
-		color: #ffefc4 !important;
-	}
-	.text-info-light {
-		color: #ffefc4 !important;
-	}
-</style>

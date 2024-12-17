@@ -32,7 +32,7 @@
 			}
 		} catch (e) {
 			isLoadingFetch.set(false);
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_FETCH_ERROR, e);
+			await alertService.makeErrorAlert(e);
 		}
 	}
 	let projectDatas = [];
@@ -101,7 +101,7 @@
 			console.log('File selected:', aoi);
 		} else {
 			aoi = null;
-			alertService.makeErrorAlert('Error file', Messages.indonesian.ZIP_ERROR);
+			alertService.makeErrorAlert(Messages.indonesian.ZIP_ERROR);
 		}
 	}
 	function handleFileChangeRencana(event) {
@@ -114,7 +114,7 @@
 			console.log('File selected:', rencana);
 		} else {
 			rencana = null;
-			alertService.makeErrorAlert('Error file', Messages.indonesian.ZIP_ERROR);
+			alertService.makeErrorAlert(Messages.indonesian.ZIP_ERROR);
 			alert('Please select a valid ZIP file.');
 		}
 	}
@@ -133,38 +133,24 @@
 
 		// Validasi Project Name
 		if (!projectName.trim()) {
-			await alertService.makeErrorAlert('Error', 'Project Name is required');
+			await alertService.makeErrorAlert('Project Name is required');
 			isLoadingProgress = false;
 			return;
 		}
 
 		// Validasi Start Date
 		if (!startDate) {
-			await alertService.makeErrorAlert('Error', 'Start Date is required');
+			await alertService.makeErrorAlert('Start Date is required');
 			isLoadingProgress = false;
 			return;
 		}
 
 		// Validasi End Date
 		if (!endDate) {
-			await alertService.makeErrorAlert('Error', 'End Date is required');
+			await alertService.makeErrorAlert('End Date is required');
 			isLoadingProgress = false;
 			return;
 		}
-
-		// // Validasi File AOI (hanya jika tidak sedang update)
-		// if (!$isUpdate && !aoi) {
-		//     await alertService.makeErrorAlert('Error', 'Area of Interest (AOI) file is required');
-		//     isLoadingProgress = false;
-		//     return;
-		// }
-
-		// // Validasi File Rencana Titik Kontrol (hanya jika tidak sedang update)
-		// if (!$isUpdate && !rencana) {
-		//     await alertService.makeErrorAlert('Error', 'Rencana Titik Kontrol file is required');
-		//     isLoadingProgress = false;
-		//     return;
-		// }
 
 		isLoadingProgress = true;
 		const formData = new FormData();
@@ -186,7 +172,7 @@
 				await alertService.makeSuccessAlert(response);
 			} catch (error) {
 				console.error('Fetch error:', error);
-				await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_UPDATE_ERROR, error);
+				await alertService.makeErrorAlert(error);
 			}
 		} else {
 			try {
@@ -199,7 +185,7 @@
 				await alertService.makeSuccessAlert(response);
 			} catch (error) {
 				console.error('Fetch error:', error);
-				await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_CREATE_ERROR, error);
+				await alertService.makeErrorAlert(error);
 			}
 		}
 
@@ -246,7 +232,7 @@
 
 			document.getElementById('closeBtn').click();
 			console.error('Fetch error:', error);
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_CREATE_ERROR, error);
+			await alertService.makeErrorAlert(error);
 		}
 	}
 
@@ -279,7 +265,6 @@
 			document.getElementById('closeBtn2').click();
 			console.error('Fetch error:', error);
 			await alertService.makeErrorAlert(
-				Messages.indonesian.PROJECT_LIST_UPDATE_PROGRESS_ERROR,
 				error
 			);
 		}
@@ -347,7 +332,7 @@
 				</div>
 			</div>
 			<div class="input-group form-control mb-3" style="width: 96.5%;">
-				<img src="image/search-normal.png" class="h-50 pt-1" />
+				<img src="image/search-normal.png" class="h-50 pt-1" alt="search" />
 				<input
 					type="text"
 					class="form-control border-0"
@@ -479,6 +464,7 @@
 							{$selectedProject.project_name}
 						</p>
 						<img
+							alt="update"
 							on:click={handleUpdating}
 							src="image/setting-2.png"
 							class="h-50 ms-auto mb-2
@@ -754,7 +740,7 @@
 									<input
 										type="text"
 										class="form-control border-0"
-										style="padding: 0.8rem; background: #FFEFC4 !important;"
+										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
 										placeholder="Total"
 										bind:value={gps_total}
@@ -787,7 +773,7 @@
 									<input
 										type="text"
 										class="form-control border-0"
-										style="padding: 0.8rem; background: #FFEFC4 !important;"
+										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
 										placeholder="Total"
 										bind:value={uav_total}
@@ -821,7 +807,7 @@
 									<input
 										type="text"
 										class="form-control border-0"
-										style="padding: 0.8rem; background: #FFEFC4 !important;"
+										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
 										placeholder="Total"
 										bind:value={process_total}
@@ -1043,106 +1029,9 @@
 		</div>
 	</form>
 </div>
-
 <style>
-	.btn-primary {
-		background-color: #113f3f !important;
-	}
-	.btn-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.btn-secondary {
-		background-color: #2b686b !important;
-	}
-	.bg-primary {
-		background-color: #113f3f !important;
-	}
-	.primary {
-		color: #113f3f !important;
-	}
-	.text-primary {
-		color: #113f3f !important;
-	}
-	.bg-secondary {
-		background-color: #2b686b !important;
-	}
-	.secondary {
-		color: #2b686b !important;
-	}
-	.text-secondary {
-		color: #2b686b !important;
-	}
-	.bg-info {
-		background-color: #ffc130 !important;
-	}
-	.info {
-		color: #ffc130 !important;
-	}
-	.text-info {
-		color: #ffc130 !important;
-	}
-	.bg-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.info-light {
-		color: #ffefc4 !important;
-	}
-	.text-info-light {
-		color: #ffefc4 !important;
-	}
-	.project-card {
-		border: 1px solid #d1d5db;
-		border-radius: 8px;
-		overflow: hidden;
-		background-color: #ffffff;
-		cursor: pointer;
-	}
-	.btn {
-		white-space: normal; /* Allows text to wrap */
-	}
-	.new-project-icon {
-		margin-right: 8px;
-		width: 20px; /* Icon width */
-		height: 20px; /* Icon height */
-	}
-	.project-card-header {
-		background-color: #113f3f;
-		white-space: nowrap;
-		overflow: hidden; /* Hides overflowing text */
-		text-overflow: ellipsis;
-		color: white;
-		padding: 10px 16px;
-		font-size: 14px;
-		font-weight: 600;
-	}
-	.project-card-body {
-		padding: 16px;
-	}
-
-	.timeline-text,
-	.days-left-text {
-		color: #a59c9c;
-		font-size: 12px;
-		font-weight: 600;
-	}
-	.timeline-container {
-		display: flex;
-		align-items: center;
-	}
-	.timeline-text {
-		margin-left: 16px; /* Adds margin between Timeline label and date range */
-	}
-	iframe {
-		width: 100%;
-		height: 100%;
-		border: none;
-	}
-	@media (max-width: 800px) {
-		button {
-			font-size: 12px;
-		}
-	}
+    /* Disabled Input Style */
+    input:disabled {
+        background-color: #ffefc4 !important;
+    }
 </style>

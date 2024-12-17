@@ -10,10 +10,10 @@ class AlertService {
 			timer: 1500
 		});
 	};
-	async makeErrorAlert(title, error) {
+	async makeErrorAlert(error) {
 		await Swal.fire({
 			icon: "error",
-			title: title,
+			title: "Error",
 			text: `${error.message ?? error}`
 		});
 	};

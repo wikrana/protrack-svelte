@@ -1,63 +1,172 @@
-html, body {
-	position: relative;
-	width: 100%;
-	height: 100%;
+/* Primary Color Classes */
+.bg-primary {
+	background-color: #113f3f !important;
+}
+.primary {
+	color: #113f3f !important;
+}
+.text-primary {
+	color: #113f3f !important;
 }
 
-body {
-	color: #333;
-	margin: 0;
-	padding: 8px;
-	box-sizing: border-box;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+/* Secondary Color Classes */
+.bg-secondary {
+	background-color: #2b686b !important;
+}
+.secondary {
+	color: #2b686b !important;
+}
+.text-secondary {
+	color: #2b686b !important;
 }
 
-a {
-	color: rgb(0,100,200);
-	text-decoration: none;
+/* Info Color Classes */
+.bg-info {
+	background-color: #ffc130 !important;
+}
+.info {
+	color: #ffc130 !important;
+}
+.text-info {
+	color: #ffc130 !important;
 }
 
-a:hover {
-	text-decoration: underline;
+/* Info Light Color Classes */
+.bg-info-light {
+	background-color: #ffefc4 !important;
+}
+.info-light {
+	color: #ffefc4 !important;
+}
+.text-info-light {
+	color: #ffefc4 !important;
 }
 
-a:visited {
-	color: rgb(0,80,160);
+/* Button Classes */
+.btn-primary {
+	background-color: #113f3f !important;
+}
+.btn-secondary {
+	background-color: #2b686b !important;
+}
+.btn-info {
+	background-color: #ffc130 !important;
+}
+.btn-info-light {
+	background-color: #ffefc4 !important;
 }
 
-label {
-	display: block;
+/* Navbar and Link Styles */
+.navbar-brand img {
+	height: 2.5rem !important; /* Adjust as needed for the logo */
+}
+.nav-link {
+	font-weight: bold !important;
+	position: relative !important;
 }
 
-input, button, select, textarea {
-	font-family: inherit;
-	font-size: inherit;
-	-webkit-padding: 0.4em 0;
-	padding: 0.4em;
-	margin: 0 0 0.5em 0;
-	box-sizing: border-box;
-	border: 1px solid #ccc;
-	border-radius: 2px;
+.nav-link.active {
+	color: #f7c02b !important; /* Highlighted yellow for active link */
 }
 
-input:disabled {
-	color: #ccc;
+.nav-link.active::after {
+	content: '' !important;
+	position: absolute !important;
+	bottom: -0.6rem !important;
+	left: 0 !important;
+	width: 100% !important;
+	height: 4px !important;
+	background-color: #f7c02b !important; /* Yellow underline */
 }
 
-button {
-	color: #333;
-	background-color: #f4f4f4;
-	outline: none;
+/* General Button Styles */
+.btn-danger {
+	border: none !important;
+}
+.btn {
+	white-space: normal !important; /* Allows text to wrap */
 }
 
-button:disabled {
-	color: #999;
+/* Project Card Styles */
+.project-card {
+	border: 1px solid #d1d5db !important;
+	border-radius: 8px !important;
+	overflow: hidden !important;
+	background-color: #ffffff !important;
+	cursor: pointer !important;
+}
+.project-card-header {
+	background-color: #113f3f !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	color: white !important;
+	padding: 10px 16px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.project-card-body {
+	padding: 16px !important;
 }
 
-button:not(:disabled):active {
-	background-color: #ddd;
+/* Timeline and Days Left */
+.timeline-text, .days-left-text {
+	color: #a59c9c !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+}
+.timeline-container {
+	display: flex !important;
+	align-items: center !important;
+}
+.timeline-text {
+	margin-left: 16px !important;
 }
 
-button:focus {
-	border-color: #666;
+/* Iframe Style */
+iframe {
+	width: 100% !important;
+	height: 100% !important;
+	border: none !important;
+}
+
+/* Sortable Class */
+.sortable {
+	cursor: pointer !important;
+	user-select: none !important;
+}
+.sortable:hover {
+	background-color: #0f3b3b !important;
+}
+
+/* Inactive Background */
+.bg-inactive {
+	background-color: #495057 !important;
+}
+.bg-inactive-desktop {
+	background-color: #f9f9f9 !important;
+	color: #a59c9c !important;
+}
+
+
+
+/* Responsive Styles */
+@media (max-width: 800px) {
+	button {
+		font-size: 12px !important;
+	}
+	.gone {
+		display: none !important;
+		height: 0 !important;
+		background-color: transparent !important;
+	}
+	.mobile-bg {
+		background-image: url('image/bg.jpg') !important;
+		background-size: cover !important;
+		background-position: center !important;
+		background-repeat: no-repeat !important;
+		height: 100vh !important;
+		width: 100vw !important;
+		margin: 0 !important;
+	}
 }

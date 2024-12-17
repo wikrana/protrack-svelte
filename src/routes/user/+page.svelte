@@ -1,16 +1,12 @@
 <script>
 	import {
 		isLoadingFetch,
-		selectedProject,
 		userData,
 		userList
 	} from '../../storage/data.storage.js';
 	import { userService } from '../../service/user.service.js';
 	import { alertService } from '../../service/alert.service.js';
-	import { Messages } from '../../messages/messages.js';
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
-	import { convertToIndonesianDate, getRemainingDays } from '../../helper/date.helper.js';
 	import Icon from '@iconify/svelte';
 
 	let userDatas = [];
@@ -32,7 +28,7 @@
 			}
 		} catch (e) {
 			isLoadingFetch.set(false);
-			await alertService.makeErrorAlert(Messages.indonesian.USER_LIST_FETCH_ERROR, e);
+			await alertService.makeErrorAlert(e);
 		}
 	}
 
@@ -112,7 +108,7 @@
 			await alertService.makeSuccessAlert(response);
 			await getAllUsers();
 		} catch (e) {
-			await alertService.makeErrorAlert(Messages.indonesian.GENERAL_ERROR, e);
+			await alertService.makeErrorAlert(e);
 		} finally {
 			// Reset loading state
 			loadingActivationUserId = null;
@@ -165,7 +161,6 @@
 		} catch (error) {
 			console.error('Fetch error:', error);
 			await alertService.makeErrorAlert(
-				Messages.indonesian.PROJECT_LIST_UPDATE_PROGRESS_ERROR,
 				error
 			);
 		}
@@ -196,7 +191,6 @@
 			document.getElementById('closeBtnUser').click();
 			console.error('Fetch error:', error);
 			await alertService.makeErrorAlert(
-				Messages.indonesian.PROJECT_LIST_UPDATE_PROGRESS_ERROR,
 				error
 			);
 		}
@@ -215,9 +209,9 @@
 	}
 </script>
 
-<div class="container-fluid overflow-hidden p-lg-5">
+<div class="container-fluid  p-lg-5">
 	<div class="col-lg-3">
-		<div class="container text-center p-0 pe-3 overflow-hidden">
+		<div class="container text-center p-0 pe-3 ">
 			<div class="row align-items-center">
 				<!-- Icon -->
 				<div class="col-auto text-start pt-2 text-center">
@@ -257,8 +251,8 @@
 						Add User
 					</button>
 				</div>
-				<div class="input-group form-control container-fluid mb-3 ms-2">
-					<img src="image/search-normal.png" class="h-50 pt-1" />
+				<div class="input-group form-control mb-3 ms-2">
+					<img src="image/search-normal.png" class="h-50 pt-1" alt="search"/>
 					<input
 						type="text"
 						class="form-control border-0"
@@ -274,6 +268,7 @@
 			<div class="project-card mb-2">
 				<div class="project-card-header {user.isActivated ? 'bg-primary' : 'bg-inactive'}">
 					<img
+						alt="edit"
 						src="image/edit-user-header.png"
 						class="me-2"
 						style="cursor: pointer;"
@@ -292,6 +287,7 @@
 									</div>
 								{:else}
 									<img
+										alt="deactivate"
 										src="image/user-remove.png"
 										style="cursor: pointer; margin-top: -2.5rem; height: 1.5rem;width: 1.5rem"
 									/>
@@ -305,6 +301,7 @@
 									</div>
 								{:else}
 									<img
+										alt="activate"
 										src="image/user-tick.png"
 										style="cursor: pointer; margin-top: -2.5rem;height: 1.5rem;width: 1.5rem"
 									/>
@@ -313,6 +310,7 @@
 						{/if}
 						<div on:click={() => handleDelete(user)}>
 							<img
+								alt="delete"
 								src="image/trush-square.png"
 								style="cursor: pointer; margin-top: -2.5rem;height: 1.5rem;width: 1.5rem"
 							/>
@@ -350,6 +348,17 @@
 							<span class="text-primary"><b>Phone Number</b></span>
 							<span class="text-gray text-end" style="margin-right:-2.5rem; color: #495057"
 								>{user.phone}</span
+							>
+						</div>
+					</div>
+					<div class="d-flex container-fluid justify-content-between align-items-center mb-2">
+						<div
+							class="d-flex container-fluid justify-content-between align-items-center"
+							style="margin-left: -1.5rem;"
+						>
+							<span class="text-primary"><b>Password</b></span>
+							<span class="text-gray text-end" style="margin-right:-2.5rem; color: #495057"
+							>{user.password}</span
 							>
 						</div>
 					</div>
@@ -442,7 +451,7 @@
 														<span class="sr-only"></span>
 													</div>
 												{:else}
-													<img src="image/user-remove.png" style="cursor: pointer" />
+													<img src="image/user-remove.png" style="cursor: pointer" alt="deactivate" />
 												{/if}
 											</div>
 										{:else}
@@ -452,13 +461,14 @@
 														<span class="sr-only"></span>
 													</div>
 												{:else}
-													<img src="image/user-tick.png" style="cursor: pointer" />
+													<img src="image/user-tick.png" style="cursor: pointer" alt="activate" />
 												{/if}
 											</div>
 										{/if}
 									</div>
 									<div class="col-2">
 										<img
+											alt="edit"
 											src="image/edit-user.png"
 											style="cursor: pointer"
 											on:click={() => handleUpdate(user)}
@@ -466,6 +476,7 @@
 									</div>
 									<div class="col-2">
 										<img
+											alt="delete"
 											src="image/trush-square.png"
 											style="cursor: pointer"
 											on:click={() => handleDelete(user)}
@@ -579,71 +590,6 @@
 </div>
 
 <style>
-	.bg-primary {
-		background-color: #113f3f !important;
-	}
-	.primary {
-		color: #113f3f !important;
-	}
-	.text-primary {
-		color: #113f3f !important;
-	}
-	.bg-secondary {
-		background-color: #2b686b !important;
-	}
-	.secondary {
-		color: #2b686b !important;
-	}
-	.text-secondary {
-		color: #2b686b !important;
-	}
-	.bg-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-primary {
-		background-color: #113f3f !important;
-	}
-	.btn-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.btn-secondary {
-		background-color: #2b686b !important;
-	}
-	.info {
-		color: #ffc130 !important;
-	}
-	.text-info {
-		color: #ffc130 !important;
-	}
-	.bg-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.info-light {
-		color: #ffefc4 !important;
-	}
-	.text-info-light {
-		color: #ffefc4 !important;
-	}
-	.project-card {
-		border: 1px solid #d1d5db;
-		border-radius: 8px;
-		overflow: hidden;
-		background-color: #ffffff;
-		cursor: pointer;
-	}
-	.btn {
-		white-space: normal; /* Allows text to wrap */
-	}
-	.bg-inactive {
-		background-color: #495057;
-	}
-	.bg-inactive-desktop {
-		background-color: #f9f9f9;
-		color: #a59c9c;
-	}
 	.new-project-icon {
 		margin-right: 8px;
 		width: 20px; /* Icon width */
@@ -658,17 +604,5 @@
 		padding: 10px 16px;
 		font-size: 14px;
 		font-weight: 600;
-	}
-	.project-card-body {
-		padding: 16px;
-	}
-	@media (max-width: 800px) {
-		button {
-			font-size: 12px;
-		}
-		/* .project-card-header{
-			font-size: 12px;
-			flex-direction: column;
-		} */
 	}
 </style>

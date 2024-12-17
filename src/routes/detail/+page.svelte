@@ -4,7 +4,6 @@
 	import { projectList, selectedProject, userData } from '../../storage/data.storage.js';
 	import { projectService } from '../../service/project.service.js';
 	import { alertService } from '../../service/alert.service.js';
-	import { Messages } from '../../messages/messages.js';
 	import { goto } from '$app/navigation';
 	let gps_current = 0;
 	let gps_total = 0;
@@ -33,7 +32,7 @@
 				selectedProject.set(response[0] ?? null);
 			}
 		} catch (e) {
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_FETCH_ERROR, e);
+			await alertService.makeErrorAlert( e);
 		}
 	}
 	async function handleSubmitProgress() {
@@ -62,7 +61,6 @@
 			document.getElementById('closeBtn5').click();
 			console.error('Fetch error:', error);
 			await alertService.makeErrorAlert(
-				Messages.indonesian.PROJECT_LIST_UPDATE_PROGRESS_ERROR,
 				error
 			);
 		} finally {
@@ -460,82 +458,3 @@
 		</div>
 	</form>
 </div>
-
-<style>
-	.btn-primary {
-		background-color: #113f3f !important;
-	}
-	.btn-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.btn-secondary {
-		background-color: #2b686b !important;
-	}
-	.bg-primary {
-		background-color: #113f3f !important;
-	}
-	.primary {
-		color: #113f3f !important;
-	}
-	.text-primary {
-		color: #113f3f !important;
-	}
-	.bg-secondary {
-		background-color: #2b686b !important;
-	}
-	.secondary {
-		color: #2b686b !important;
-	}
-	.text-secondary {
-		color: #2b686b !important;
-	}
-	.bg-info {
-		background-color: #ffc130 !important;
-	}
-	.info {
-		color: #ffc130 !important;
-	}
-	.text-info {
-		color: #ffc130 !important;
-	}
-	.bg-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.info-light {
-		color: #ffefc4 !important;
-	}
-	.text-info-light {
-		color: #ffefc4 !important;
-	}
-	.btn {
-		white-space: normal; /* Allows text to wrap */
-	}
-	.new-project-icon {
-		margin-right: 8px;
-		width: 20px; /* Icon width */
-		height: 20px; /* Icon height */
-	}
-	.project-card-header {
-		background-color: #113f3f;
-		white-space: nowrap;
-		overflow: hidden; /* Hides overflowing text */
-		text-overflow: ellipsis;
-		color: white;
-		padding: 10px 16px;
-		font-size: 14px;
-		font-weight: 600;
-	}
-	iframe {
-		width: 100%;
-		height: 100%;
-		border: none;
-	}
-	@media (max-width: 800px) {
-		button {
-			font-size: 12px;
-		}
-	}
-</style>

@@ -40,7 +40,7 @@
 			console.log('File selected:', file);
 		} else {
 			file = null;
-			alertService.makeErrorAlert('Error file', Messages.indonesian.ZIP_ERROR);
+			alertService.makeErrorAlert(Messages.indonesian.PDF_ERROR);
 		}
 	}
 	async function getAllProjectDocument() {
@@ -54,7 +54,7 @@
 			}
 		} catch (e) {
 			isLoadingFetch.set(false);
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_DOCUMENT_LIST_FETCH_ERROR, e);
+			await alertService.makeErrorAlert(e);
 		}
 	}
 
@@ -76,7 +76,7 @@
 		} catch (error) {
 			document.getElementById('closeBtn').click();
 			console.error('Fetch error:', error);
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_UPDATE_ERROR, error);
+			await alertService.makeErrorAlert(error);
 		}
 		isLoadingProgress = false;
 	}
@@ -87,9 +87,9 @@
 	}
 </script>
 
-<div class="container-fluid overflow-hidden p-4 ps-5">
+<div class="container-fluid p-4 ps-5">
 	<div class="col-lg-3 mobile-view-gone">
-		<div class="container text-center overflow-hidden">
+		<div class="container text-center">
 			<div class="row align-items-center">
 				<!-- Icon -->
 				<div class="col-auto text-start text-center">
@@ -114,12 +114,12 @@
 					<img src="image/message-edit.png" alt="Edit Icon" class="new-project-icon me-2" />
 					Add Document
 				</button>
-				<div class="input-group form-control container-fluid mb-3 ms-2">
-					<img src="image/search-normal.png" class="h-50 pt-1" />
+					<div class="input-group form-control mb-3 mobile-ml">
+					<img src="image/search-normal.png" class="h-50 pt-1" alt="search" />
 					<input
 						type="text"
 						class="form-control border-0"
-						placeholder="Search logs"
+						placeholder="Search document"
 						on:input={search}
 					/>
 				</div>
@@ -154,12 +154,12 @@
 					Upload
 				</button>
 			</div>
-			<div class="input-group form-control container-fluid mb-3 mt-2">
-				<img src="image/search-normal.png" class="h-50 pt-1" />
+			<div class="input-group form-control mb-3 mt-2 overflow-visible">
+				<img src="image/search-normal.png" class="h-50 pt-1" alt="search" />
 				<input
 					type="text"
 					class="form-control border-0"
-					placeholder="Search logs"
+					placeholder="Search document"
 					on:input={search}
 				/>
 			</div>
@@ -295,7 +295,7 @@
 							type="submit"
 							class="btn btn-primary {isLoadingProgress ? 'visually-hidden' : ''}"
 						>
-							<img src="image/send-2.png" />
+							<img src="image/send-2.png" alt="upload"/>
 							Upload</button
 						>
 						<div class="btn btn-primary {isLoadingProgress ? '' : 'visually-hidden'}">
@@ -382,7 +382,7 @@
 						class="btn btn-primary {isLoadingProgress ? 'visually-hidden' : ''}"
 						data-bs-dismiss="modal"
 					>
-						<img src="image/send-2.png" />
+						<img src="image/send-2.png"alt="upload" />
 						Upload</button
 					>
 					<div class="btn btn-primary {isLoadingProgress ? '' : 'visually-hidden'}">
@@ -397,77 +397,10 @@
 </div>
 
 <style>
-	.btn-primary {
-		background-color: #113f3f !important;
-	}
-	.btn-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.btn-secondary {
-		background-color: #2b686b !important;
-	}
-	.bg-primary {
-		background-color: #113f3f !important;
-	}
-	.primary {
-		color: #113f3f !important;
-	}
-	.text-primary {
-		color: #113f3f !important;
-	}
-	.bg-secondary {
-		background-color: #2b686b !important;
-	}
-	.secondary {
-		color: #2b686b !important;
-	}
-	.text-secondary {
-		color: #2b686b !important;
-	}
-	.bg-info {
-		background-color: #ffc130 !important;
-	}
-	.info {
-		color: #ffc130 !important;
-	}
-	.text-info {
-		color: #ffc130 !important;
-	}
-	.bg-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.info-light {
-		color: #ffefc4 !important;
-	}
-	.text-info-light {
-		color: #ffefc4 !important;
-	}
-	.project-card {
-		border: 1px solid #d1d5db;
-		border-radius: 8px;
-		overflow: hidden;
-		background-color: #ffffff;
-		cursor: pointer;
-	}
-	.project-card-header {
-		max-height: 3rem;
-		white-space: nowrap;
-		overflow: hidden; /* Hides overflowing text */
-		text-overflow: ellipsis;
-		color: white;
-		padding: 10px 16px;
-		font-size: 14px;
-		font-weight: 600;
-	}
-	.project-card-body {
-		padding: 16px;
-	}
 	@media (max-width: 800px) {
-		button {
-			font-size: 12px;
-		}
+			.container-fluid{
+					margin-left:-1rem;
+					overflow: visible;
+			}
 	}
 </style>

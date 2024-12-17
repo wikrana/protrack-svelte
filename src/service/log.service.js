@@ -4,7 +4,6 @@ import { Messages } from '../messages/messages.js';
 
 class LogService {
 	async fetchProjectLogs(id) {
-		try {
 			const token = tokenService.getToken();
 			const response = await fetch(`${BASE_URL}/project/logs/${id}`, {
 				headers: {
@@ -17,10 +16,6 @@ class LogService {
 			} else {
 				throw new Error(data.meta.message || Messages.indonesian.PROJECT_LOG_FETCH_ERROR);
 			}
-		} catch (error) {
-			console.error('Fetch error:', error);
-			throw error;
-		}
 	};
 }
 export const logService = new LogService();

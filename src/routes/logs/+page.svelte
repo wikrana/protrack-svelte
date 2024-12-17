@@ -51,6 +51,7 @@
 			(data) =>
 				data.aktivitas.toLowerCase().includes(searchQuery) ||
 				data.tgl.toLowerCase().includes(searchQuery) ||
+				data.jam.toLowerCase().includes(searchQuery) ||
 				data.user.toLowerCase().includes(searchQuery)
 		);
 	}
@@ -171,86 +172,3 @@
 		</div>
 	</div>
 </div>
-
-<style>
-	.sortable {
-		cursor: pointer;
-		user-select: none;
-	}
-	.sortable:hover {
-		background-color: #0f3b3b !important;
-	}
-	.btn-primary {
-		background-color: #113f3f !important;
-	}
-	.btn-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.btn-secondary {
-		background-color: #2b686b !important;
-	}
-	.bg-primary {
-		background-color: #113f3f !important;
-	}
-	.primary {
-		color: #113f3f !important;
-	}
-	.text-primary {
-		color: #113f3f !important;
-	}
-	.bg-secondary {
-		background-color: #2b686b !important;
-	}
-	.secondary {
-		color: #2b686b !important;
-	}
-	.text-secondary {
-		color: #2b686b !important;
-	}
-	.bg-info {
-		background-color: #ffc130 !important;
-	}
-	.info {
-		color: #ffc130 !important;
-	}
-	.text-info {
-		color: #ffc130 !important;
-	}
-	.bg-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.info-light {
-		color: #ffefc4 !important;
-	}
-	.text-info-light {
-		color: #ffefc4 !important;
-	}
-	.project-card {
-		border: 1px solid #d1d5db;
-		border-radius: 8px;
-		overflow: hidden;
-		background-color: #ffffff;
-		cursor: pointer;
-	}
-	.project-card-header {
-		max-height: 3rem;
-		white-space: nowrap;
-		overflow: hidden; /* Hides overflowing text */
-		text-overflow: ellipsis;
-		color: white;
-		padding: 10px 16px;
-		font-size: 14px;
-		font-weight: 600;
-	}
-	.project-card-body {
-		padding: 16px;
-	}
-	@media (max-width: 800px) {
-		button {
-			font-size: 12px;
-		}
-	}
-</style>

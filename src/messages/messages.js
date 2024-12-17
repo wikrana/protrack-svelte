@@ -25,6 +25,7 @@ export const Messages = {
 		PROJECT_DOCUMENT_LIST_FETCH_ERROR:"Gagal mengambil data dokumen project",
 		GENERAL_ERROR:"Terjadi kesalahan, silahkan coba lagi beberapa saat",
 		ZIP_ERROR:"Mohon Pilih file .zip yang sesuai!",
+		PDF_ERROR:"Mohon Pilih file .pdf yang sesuai!",
 	},
 	"button_indonesian":{
 		DELETE:"Delete"

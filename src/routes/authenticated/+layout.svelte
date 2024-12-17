@@ -14,7 +14,9 @@
 	import { Messages } from '../../messages/messages.js';
 	import { authService } from '../../service/auth.service.js';
 	onMount(async () => {
-		await getAllProducts();
+		if ($userData){
+			await getAllProducts();
+		}
 	});
 	async function getAllProducts() {
 		try {
@@ -28,7 +30,7 @@
 			}
 		} catch (e) {
 			isLoadingFetch.set(false);
-			await alertService.makeErrorAlert(Messages.indonesian.PROJECT_LIST_FETCH_ERROR, e);
+			await alertService.makeErrorAlert(e);
 		}
 	}
 
@@ -63,7 +65,7 @@
 					role="button"
 					aria-controls="offcanvasExample"
 				>
-					<img src="image/menu.png" />
+					<img src="image/menu.png" alt="menu" />
 				</a>
 				<a class="navbar-brand" href="/authenticated">
 					<img src="image/Frame 8.png" alt="Brand Logo" />
@@ -180,81 +182,3 @@
 	</div>
 {/if}
 
-<style>
-	.bg-primary {
-		background-color: #113f3f !important;
-	}
-	.primary {
-		color: #113f3f !important;
-	}
-	.text-primary {
-		color: #113f3f !important;
-	}
-	.bg-secondary {
-		background-color: #2b686b !important;
-	}
-	.secondary {
-		color: #2b686b !important;
-	}
-	.text-secondary {
-		color: #2b686b !important;
-	}
-	.bg-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-primary {
-		background-color: #113f3f !important;
-	}
-	.btn-info {
-		background-color: #ffc130 !important;
-	}
-	.btn-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.btn-secondary {
-		background-color: #2b686b !important;
-	}
-	.info {
-		color: #ffc130 !important;
-	}
-	.text-info {
-		color: #ffc130 !important;
-	}
-	.bg-info-light {
-		background-color: #ffefc4 !important;
-	}
-	.info-light {
-		color: #ffefc4 !important;
-	}
-	.text-info-light {
-		color: #ffefc4 !important;
-	}
-	.navbar-brand img {
-		height: 2.5rem; /* Adjust as needed for the logo */
-	}
-	.nav-link {
-		font-weight: bold;
-		position: relative;
-	}
-
-	.nav-link.active {
-		color: #f7c02b !important; /* Highlighted yellow for active link */
-	}
-
-	.nav-link.active::after {
-		content: '';
-		position: absolute;
-		bottom: -0.6rem;
-		left: 0;
-		width: 100%;
-		height: 4px;
-		background-color: #f7c02b; /* Yellow underline */
-	}
-
-	.btn-danger {
-		border: none;
-	}
-	.nav-item:hover {
-		color: #000000 !important;
-	}
-</style>
