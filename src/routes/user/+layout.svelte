@@ -119,7 +119,8 @@
 						</a>
 					</li>
 					<li class="nav-item">
-						<a class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
+						<a class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid
+								{!$userData.role.includes('admin') ? 'visually-hidden' : ''}"
 										style="padding: 0.5rem 1rem; width: 65vw; ">
 							<img
 								src="image/profile-2user.png"

@@ -159,10 +159,12 @@
 					<li class="nav-item">
 						<a
 							href="/user"
-							class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid"
+							class="btn btn-info-light text-start d-flex align-items-center m-0 container-fluid
+								{!$userData.role.includes('admin') ? 'visually-hidden' : ''}"
 							style="padding: 0.5rem 1rem; width: 65vw; "
 						>
-							<img src="image/profile-2user.png" alt="Edit Icon" class="new-project-icon me-2" />
+							<img src="image/profile-2user.png" alt="Edit Icon" class="new-project-icon me-2"
+							/>
 							<b>Users</b>
 						</a>
 					</li>
