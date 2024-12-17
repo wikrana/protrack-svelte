@@ -56,6 +56,53 @@
 		userDatas = userDatas;
 	}
 
+	function sortByDate() {
+		// Toggle sort direction
+		sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+
+		// Sort and create a new array to trigger reactivity
+		userDatas = [...userDatas].sort((a, b) => {
+			// Parse the date string manually
+			const parseCustomDate = (dateString) => {
+				const months = {
+					Januari: 0,
+					Februari: 1,
+					Maret: 2,
+					April: 3,
+					Mei: 4,
+					Juni: 5,
+					Juli: 6,
+					Agustus: 7,
+					September: 8,
+					Oktober: 9,
+					November: 10,
+					Desember: 11
+				};
+
+				const [day, month, year, time] = dateString.split(' ');
+				const [hours, minutes, seconds] = time.split(':');
+
+				return new Date(
+					parseInt(year),
+					months[month],
+					parseInt(day),
+					parseInt(hours),
+					parseInt(minutes),
+					parseInt(seconds)
+				);
+			};
+
+			const dateA = parseCustomDate(a.date_created);
+			const dateB = parseCustomDate(b.date_created);
+
+			if (sortDirection === 'asc') {
+				return dateA - dateB;
+			} else {
+				return dateB - dateA;
+			}
+		});
+	}
+
 	async function handleActivator(b, id) {
 		try {
 			// Set loading state for this specific user
@@ -160,7 +207,10 @@
 	function search(event) {
 		searchQuery = event.target.value;
 		userDatas = $userList.filter((data) =>
-			data.name.toLowerCase().includes(searchQuery.toLowerCase())
+			data.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+			data.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+			data.phone.toLowerCase().includes(searchQuery.toLowerCase()) ||
+			data.date_created.toLowerCase().includes(searchQuery.toLowerCase())
 		);
 	}
 </script>
@@ -213,7 +263,7 @@
 						type="text"
 						class="form-control border-0"
 						placeholder="Search user here"
-						on:change={search}
+						on:input={search}
 					/>
 				</div>
 			</div>
@@ -334,11 +384,29 @@
 							</span>
 						</th>
 						<th class="bg-primary text-white p-2" style="color: #FFEFC4 !important;" scope="col"
+							>Password</th
+						>
+						<th class="bg-primary text-white p-2" style="color: #FFEFC4 !important;" scope="col"
 							>Phone Number</th
 						>
 						<th class="bg-primary text-white p-2" style="color: #FFEFC4 !important;" scope="col"
 							>Email</th
 						>
+						<th
+							class="bg-primary text-white p-2 cursor-pointer d-flex align-items-center justify-content-between"
+							style="color: #FFEFC4 !important;"
+							scope="col"
+							on:click={sortByDate}
+						>
+							<span>Join</span>
+							<span class="sort-icons">
+								{#if sortDirection === 'asc'}
+									<Icon icon="mdi:arrow-up" class="sort-icon active" />
+								{:else}
+									<Icon icon="mdi:arrow-down" class="sort-icon active" />
+								{/if}
+							</span>
+						</th>
 						<th
 							class="bg-primary text-white text-center ps-1 pe-5 p-2"
 							scope="row"
@@ -354,8 +422,16 @@
 								>{index + 1}</th
 							>
 							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">{user.name}</td>
+							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">{user.password}</td>
 							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">{user.phone}</td>
 							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">{user.email}</td>
+							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}"
+								>{user.date_created.split(' ')[0] +
+									' ' +
+									user.date_created.split(' ')[1] +
+									' ' +
+									user.date_created.split(' ')[2]}</td
+							>
 							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">
 								<div class="row gap-2">
 									<div class="col-2">

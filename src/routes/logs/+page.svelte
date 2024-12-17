@@ -65,7 +65,7 @@
 			const dateB = parseIndonesianDate(b.tgl, b.jam);
 
 			// Gunakan operator ternary untuk arah sorting
-			return sortDirection === 'desc' ? dateB - dateA : dateA - dateB;
+			return sortDirection === 'desc' ? dateA - dateB : dateB - dateA;
 		});
 
 		// Force reactivity
@@ -117,7 +117,7 @@
 						>
 							<span class="text-primary"><b>{log.user}</b></span>
 							<span class="text-gray text-end" style="margin-right:-2.5rem; color: #495057"
-								>{log.tgl} {log.jam}</span
+								>{log.tgl}</span
 							>
 						</div>
 					</div>
@@ -140,7 +140,9 @@
 						>
 							<div class="d-flex justify-content-between align-items-center">
 								Timestamp
-								<Icon icon={getSortIcon()} />
+								{#key sortDirection}
+									<Icon icon={getSortIcon()} />
+								{/key}
 							</div>
 						</th>
 
@@ -159,7 +161,7 @@
 				<tbody>
 					{#each logDatas as log}
 						<tr>
-							<td class="p-3">{log.tgl} {log.jam}</td>
+							<td class="p-3">{log.tgl}</td>
 							<td>{log.user}</td>
 							<td>{log.aktivitas}</td>
 						</tr>

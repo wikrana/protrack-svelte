@@ -24,8 +24,10 @@
 
 	function search(event) {
 		searchQuery = event.target.value;
-		documentDatas = $documentList.filter((data) =>
-			data.document_name.toLowerCase().includes(searchQuery.toLowerCase())
+		documentDatas = $documentList.filter(
+			(data) =>
+				data.document_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+				data.date_uploaded.toLowerCase().includes(searchQuery.toLowerCase())
 		);
 	}
 
@@ -118,7 +120,7 @@
 						type="text"
 						class="form-control border-0"
 						placeholder="Search logs"
-						on:change={search}
+						on:input={search}
 					/>
 				</div>
 			</div>
@@ -158,7 +160,7 @@
 					type="text"
 					class="form-control border-0"
 					placeholder="Search logs"
-					on:change={search}
+					on:input={search}
 				/>
 			</div>
 		</div>
@@ -166,8 +168,15 @@
 	<div class="container-fluid desktop-view-gone">
 		{#each documentDatas as data}
 			<div class="project-card mb-2">
-				<div class="project-card-header bg-primary">
+				<div class="project-card-header d-flex justify-content-between bg-primary">
 					<span class="mt-1">{data.document_name}</span>
+					<span class="mt-1"
+						>{data.date_uploaded.split(' ')[0] +
+							' ' +
+							data.date_uploaded.split(' ')[1] +
+							' ' +
+							data.date_uploaded.split(' ')[2]}</span
+					>
 				</div>
 				<div class="project-card-body">
 					<div class="d-flex container-fluid mb-2">
@@ -175,6 +184,7 @@
 							<a
 								href={data.path}
 								class="text-primary btn btn-info-light container-fluid"
+								target="_blank"
 								style="margin-right: -1.5rem"><b>Download</b></a
 							>
 						</div>
@@ -192,8 +202,8 @@
 						<th class="bg-primary text-white" style="border-top-left-radius: 0.5rem" scope="col"
 							>No</th
 						>
-						<th class="bg-primary text-white" scope="col">File</th>
-						<th class="bg-primary text-white" scope="col">Nama File</th>
+						<th class="bg-primary text-white" scope="col">File Name</th>
+						<th class="bg-primary text-white" scope="col">Upload Date</th>
 						<th class="bg-primary text-white" style="border-top-right-radius: 0.5rem" scope="col"
 							>Action</th
 						>
@@ -203,9 +213,24 @@
 					{#each documentDatas as document, index}
 						<tr>
 							<td class="pt-3">{index + 1}</td>
-							<td class="pt-3">{document.file_name}</td>
 							<td class="pt-3">{document.document_name}</td>
-							<td><a class="btn btn-info-light p-2" href={document.path}> Download </a></td>
+							<td class="pt-3"
+								>{document.date_uploaded.split(' ')[0] +
+									' ' +
+									document.date_uploaded.split(' ')[1] +
+									' ' +
+									document.date_uploaded.split(' ')[2]}</td
+							>
+							<td
+								><a
+									class="btn btn-info-light p-2"
+									href={document.path}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									Download
+								</a></td
+							>
 						</tr>
 					{/each}
 				</tbody>
