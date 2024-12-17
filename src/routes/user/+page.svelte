@@ -442,7 +442,7 @@
 									user.date_created.split(' ')[2]}</td
 							>
 							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">
-								<div class="row gap-2">
+								<div class="row gap-2 container-fluid ">
 									<div class="col-2">
 										{#if user.isActivated}
 											<div on:click={() => handleActivator(false, user.id)}>

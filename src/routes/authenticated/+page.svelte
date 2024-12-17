@@ -906,7 +906,6 @@
 								>
 									<input
 										required
-										disabled
 										class="bg-transparent border-0 px-3"
 										placeholder="Start Date"
 										type="text"
@@ -942,7 +941,6 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										disabled
 										class="bg-transparent border-0 px-3"
 										required
 										placeholder="End Date"
