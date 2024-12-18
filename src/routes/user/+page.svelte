@@ -571,7 +571,7 @@
 						<div class="input-group form-control container-fluid" style="border-width: 1; border-color: #FFC130">
 							<div class="border-0 d-flex justify-content-center align-items-center container-fluid row" style="margin-left: -1rem">
 								<input type={isPasswordVisible ? "text" : "password"} class="form-control border-0 col" placeholder="Masukkan Password" bind:value={password}/>
-								<button on:click={() => (isPasswordVisible = !isPasswordVisible)} class="border-0 bg-transparent col-auto" style="margin-right: -2.5rem">
+								<button type="button" on:click={() => (isPasswordVisible = !isPasswordVisible)} class="border-0 bg-transparent col-auto" style="margin-right: -2.5rem">
 									<Icon icon={isPasswordVisible ? "mdi:eye-outline" : "mdi:eye-off-outline"} width="24" height="24" />
 								</button>
 							</div>
