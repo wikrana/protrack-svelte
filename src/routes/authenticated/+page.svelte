@@ -997,8 +997,8 @@
 								<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
 								Select File
 							</button>
-							<div class="col-md col-sm-12">
-								<div class="row">
+							<div class="col-md col-sm-12 align-content-center">
+								<div class="row align-content-center">
 									<input
 										class="border-0 col mb-2"
 										type="text"
@@ -1040,8 +1040,8 @@
 								<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
 								Select File
 							</button>
-							<div class="col-md col-sm-12">
-								<div class="row">
+							<div class="col-md col-sm-12 align-content-center">
+								<div class="row align-content-center">
 									<input
 										class="border-0 col mb-2"
 										type="text"
