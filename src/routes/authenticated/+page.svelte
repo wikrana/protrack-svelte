@@ -212,6 +212,10 @@
 		projectName = $selectedProject.project_name;
 		startDate = convertToIndonesianDate($selectedProject.start_date);
 		endDate = convertToIndonesianDate($selectedProject.deadline_date);
+		aoiFileName = $selectedProject.aoiFileName ?? "No File Selected";
+		rencanaFileName = $selectedProject.titikKontrolFileName ?? "No File Selected";
+		aoi = null;
+		rencana = null;
 		document.getElementById('modal-open').click();
 	}
 	function handleCreating() {
@@ -221,6 +225,8 @@
 		endDate = '';
 		aoi = null;
 		rencana = null;
+		aoiFileName = "No File Selected";
+		rencanaFileName = "No File Selected";
 		document.getElementById('modal-open').click();
 	}
 
@@ -923,7 +929,7 @@
 									/>
 								</div>
 							</div>
-							<div class="col" style="margin-left: -1rem">
+							<div class="col overflow-hidden" style="margin-left: -1rem">
 								<div
 									class="input-group form-control m-0 p-0"
 									style="border-width: 1; border-color: #FFC130"
@@ -953,20 +959,20 @@
 									<input
 										style="border: 0; background: transparent; width: 100%;"
 										type="date"
-										id="end"
+										id="start"
 										required={!$isUpdate}
 										on:change={handleEndDate}
 									/>
 								</div>
 							</div>
-							<div class="col" style="margin-left: -1rem">
+							<div class="col overflow-hidden" style="margin-left: -1rem">
 								<div
 									class="input-group form-control m-0 p-0"
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										class="bg-transparent border-0 px-3"
 										required
+										class="bg-transparent border-0 px-3"
 										placeholder="End Date"
 										type="text"
 										style="height: 3rem; "
@@ -985,26 +991,30 @@
 								on:click={() => {
 								document.getElementById('aoiFile').click();
 							}}
-								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-5 col-sm-12"
+								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-auto col-sm-12"
 								style="min-height: 2.5rem; padding: 0.5rem 1rem;"
 							>
 								<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
 								Select File
 							</button>
-							<input
-								class="border-0 col-md-5 col-sm-12 mb-2"
-								type="text"
-								readonly
-								id="aoiFileName"
-								bind:value={aoiFileName}
-							/>
-							<div class="col-md-1 col-sm-12 pt-2 {aoiFileName === 'No File Selected'? 'visually-hidden' : ''}">
-								<img
-									alt="delete"
-									src="image/trush-square.png"
-									style="cursor: pointer"
-									on:click={removeAoiFile}
-								/>
+							<div class="col-md col-sm-12">
+								<div class="row">
+									<input
+										class="border-0 col mb-2"
+										type="text"
+										readonly
+										id="aoiFileName"
+										bind:value={aoiFileName}
+									/>
+									<div class="col-auto {aoiFileName === 'No File Selected'? 'visually-hidden' : ''}">
+										<img
+											alt="delete"
+											src="image/trush-square.png"
+											style="cursor: pointer"
+											on:click={removeAoiFile}
+										/>
+									</div>
+								</div>
 							</div>
 						</div>
 						<input
@@ -1024,26 +1034,30 @@
 								on:click={() => {
 								document.getElementById('rencanaFile').click();
 							}}
-								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-5 col-sm-12"
+								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-auto col-sm-12"
 								style="min-height: 2.5rem; padding: 0.5rem 1rem;"
 							>
 								<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
 								Select File
 							</button>
-							<input
-								class="border-0 col-md-5 col-sm-12 mb-2"
-								type="text"
-								readonly
-								id="rencanaFileName"
-								bind:value={rencanaFileName}
-							/>
-							<div class="col-md-1 col-sm-12 text-center pt-2 {rencanaFileName === 'No File Selected'? 'visually-hidden' : ''}">
-								<img
-									alt="delete"
-									src="image/trush-square.png"
-									style="cursor: pointer"
-									on:click={removeRencanaFile}
-								/>
+							<div class="col-md col-sm-12">
+								<div class="row">
+									<input
+										class="border-0 col mb-2"
+										type="text"
+										readonly
+										id="aoiFileName"
+										bind:value={rencanaFileName}
+									/>
+									<div class="col-auto {rencanaFileName === 'No File Selected'? 'visually-hidden' : ''}">
+										<img
+											alt="delete"
+											src="image/trush-square.png"
+											style="cursor: pointer"
+											on:click={removeRencanaFile}
+										/>
+									</div>
+								</div>
 							</div>
 						</div>
 						<input

@@ -95,11 +95,17 @@
 		formData.append('document', file);
 		try {
 			const response = await documentService.addDocument(formData, $selectedProject.id);
-			document.getElementById('closeBtn').click();
+			const modalBackdrop = document.querySelector('.modal-backdrop');
+			if (modalBackdrop) {
+				modalBackdrop.remove();
+			}
 			await getAllProjectDocument();
 			await alertService.makeSuccessAlert(response);
 		} catch (error) {
-			document.getElementById('closeBtn').click();
+			const modalBackdrop = document.querySelector('.modal-backdrop');
+			if (modalBackdrop) {
+				modalBackdrop.remove();
+			}
 			console.error('Fetch error:', error);
 			await alertService.makeErrorAlert(error);
 		}
@@ -193,7 +199,7 @@
 	</div>
 	<div class="container-fluid desktop-view-gone">
 		{#each documentDatas as data}
-			<div class="project-card mb-2">
+			<div class="project-card mb-2" style="min-width: 83vw">
 				<div class="project-card-header d-flex justify-content-between bg-primary">
 					<span class="mt-1">{data.document_name}</span>
 					<span class="mt-1"
@@ -204,15 +210,25 @@
 							data.date_uploaded.split(' ')[2]}</span
 					>
 				</div>
-				<div class="project-card-body">
+				<div class="project-card-body container-fluid">
 					<div class="d-flex container-fluid mb-2">
-						<div class="d-flex container-fluid" style="margin-left: -1.5rem;">
-							<a
-								href={data.path}
-								class="text-primary btn btn-info-light container-fluid"
-								target="_blank"
-								style="margin-right: -1.5rem"><b>Download</b></a
-							>
+						<div class="d-flex container-fluid">
+							<div class="row" style="min-width: 85vw">
+								<a
+									href={data.path}
+									class="text-primary btn btn-info-light col ms-5"
+									target="_blank"><b>Download</b></a
+								>
+								<div class="col-auto align-content-center">
+									<img
+										alt="delete"
+										src="image/trush-square.png"
+										style="cursor: pointer"
+										on:click={() => handleDelete(data)}
+									/>
+								</div>
+							</div>
+
 						</div>
 					</div>
 				</div>
@@ -302,7 +318,7 @@
 										on:click={() => {
 										document.getElementById('file').click();
 									}}
-										class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-6 col-sm-12"
+										class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-auto"
 										style="min-height: 2.5rem; padding: 0.5rem 1rem;"
 									>
 										<img
@@ -313,7 +329,7 @@
 										Select File
 									</button>
 									<input
-										class="border-0 col-md-6 col-sm-12 mb-2"
+										class="border-0 col mb-2"
 										type="text"
 										readonly
 										id="fileNames"
@@ -388,21 +404,30 @@
 						</div>
 						<div class="mb-3">
 							<label class="form-label small fw-semibold text-primary mt-3">Document</label><br />
-							<button
-								type="button"
-								on:click={() => {
-									document.getElementById('file').click();
-								}}
-								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-6 col-sm-12"
-								style="min-height: 2.5rem; padding: 0.5rem 1rem;"
-							>
-								<img
-									src="image/document-upload.png"
-									alt="Edit Icon"
-									class="new-project-icon me-2"
+							<div class="row">
+								<button
+									type="button"
+									on:click={() => {
+										document.getElementById('file').click();
+									}}
+									class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-auto ms-3"
+									style="min-height: 2.5rem; padding: 0.5rem 1rem;"
+								>
+									<img
+										src="image/document-upload.png"
+										alt="Edit Icon"
+										class="new-project-icon me-2"
+									/>
+									Select File
+								</button>
+								<input
+									class="border-0 col mb-2"
+									type="text"
+									readonly
+									id="fileNames"
+									bind:value={fileName}
 								/>
-								Select File
-							</button>
+							</div>
 							<input
 								class="visually-hidden"
 								type="file"
@@ -425,7 +450,6 @@
 					<button
 						type="submit"
 						class="btn btn-primary {isLoadingProgress ? 'visually-hidden' : ''}"
-						data-bs-dismiss="modal"
 					>
 						<img src="image/send-2.png"alt="upload" />
 						Upload</button

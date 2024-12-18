@@ -334,16 +334,16 @@
 				<div class="modal-body">
 					<div class="mb-3">
 						<label class="form-label fw-semibold text-primary text-center container-fluid"
-							>Progress Akuisisi Titik Kontrol</label
+						>Progress Akuisisi Titik Kontrol</label
 						>
-						<div class="row">
+						<div class="row mb-3">
 							<div class="col">
 								<div
 									class="input-group form-control"
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										placeholder="Current"
 										bind:value={gps_current}
@@ -352,13 +352,13 @@
 							</div>
 							<div class="col">
 								<div
-									style="border-width: 1; border-color: #FFC130"
 									class="input-group form-control p-0 m-0"
+									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
-										style="padding: 0.8rem; background: #FFEFC4 !important;"
+										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
 										placeholder="Total"
 										bind:value={gps_total}
@@ -367,16 +367,16 @@
 							</div>
 						</div>
 						<label class="form-label fw-semibold text-primary text-center container-fluid"
-							>Progress Akuisisi Foto Udara</label
+						>Progress Akuisisi Foto Udara</label
 						>
-						<div class="row">
+						<div class="row mb-3">
 							<div class="col">
 								<div
 									class="input-group form-control"
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										placeholder="Current"
 										bind:value={uav_current}
@@ -389,9 +389,9 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
-										style="padding: 0.8rem; background: #FFEFC4 !important;"
+										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
 										placeholder="Total"
 										bind:value={uav_total}
@@ -399,17 +399,18 @@
 								</div>
 							</div>
 						</div>
+						<!-- OLAH DATA -->
 						<label class="form-label fw-semibold text-primary text-center container-fluid"
-							>Progress Pengolahan Data</label
+						>Progress Pengolahan Data</label
 						>
-						<div class="row">
+						<div class="row mb-3">
 							<div class="col">
 								<div
 									class="input-group form-control"
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										placeholder="Current"
 										bind:value={process_current}
@@ -422,9 +423,9 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
-										style="padding: 0.8rem; background: #FFEFC4 !important;"
+										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
 										placeholder="Total"
 										bind:value={process_total}
