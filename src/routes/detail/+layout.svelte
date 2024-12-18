@@ -14,6 +14,20 @@
 	let aoiFileName = "No File Selected";
 	let rencanaFileName = "No File Selected";
 	export function handleUpdating() {
+		document.getElementById('start').max = null;
+		document.getElementById('end').min = null;
+		document.getElementById('end').value = null;
+		document.getElementById('start').value = null;
+		document.getElementById('aoiFile').value = null;
+		document.getElementById('rencanaFile').value = null;
+		isUpdate.set(true);
+		projectName = $selectedProject.project_name;
+		startDate = convertToIndonesianDate($selectedProject.start_date);
+		endDate = convertToIndonesianDate($selectedProject.deadline_date);
+		aoiFileName = $selectedProject.aoiFileName ?? "No File Selected";
+		rencanaFileName = $selectedProject.titikKontrolFileName ?? "No File Selected";
+		aoi = null;
+		rencana = null;
 		isUpdate.set(true);
 		projectName = $selectedProject.project_name;
 		startDate = convertToIndonesianDate($selectedProject.start_date);

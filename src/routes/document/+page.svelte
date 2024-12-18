@@ -113,6 +113,7 @@
 	}
 
 	function handleTambahDokumen() {
+		document.getElementById('file').value = null;
 		fileName = 'No File Selected';
 		documentName = '';
 		file = null;

@@ -210,6 +210,10 @@
 	export function handleUpdating() {
 		document.getElementById('start').max = null;
 		document.getElementById('end').min = null;
+		document.getElementById('end').value = null;
+		document.getElementById('start').value = null;
+		document.getElementById('aoiFile').value = null;
+		document.getElementById('rencanaFile').value = null;
 		isUpdate.set(true);
 		projectName = $selectedProject.project_name;
 		startDate = convertToIndonesianDate($selectedProject.start_date);
@@ -223,6 +227,10 @@
 	function handleCreating() {
 		document.getElementById('start').max = null;
 		document.getElementById('end').min = null;
+		document.getElementById('end').value = null;
+		document.getElementById('start').value = null;
+		document.getElementById('aoiFile').value = null;
+		document.getElementById('rencanaFile').value = null;
 		isUpdate.set(false);
 		projectName = '';
 		startDate = '';
