@@ -11,7 +11,8 @@
 	import { documentService } from '../../service/document.service.js';
 
 	let documentDatas = [];
-	let fileName = '';
+	let fileName = 'No File Selected';
+	let documentName = '';
 	let file = null;
 	let isLoadingProgress = false;
 	let invalidProgress = false;
@@ -30,6 +31,29 @@
 				data.date_uploaded.toLowerCase().includes(searchQuery.toLowerCase())
 		);
 	}
+	async function handleDelete(document) {
+		try {
+			// Tampilkan SweetAlert konfirmasi
+			const confirmed = await alertService.makeConfirmationAlert(
+				`Apakah Anda yakin ingin menghapus dokumen ${document.document_name}?`,
+				'Ya, Hapus'
+			);
+
+			if (confirmed) {
+				// Lanjutkan dengan aksi penghapusan
+				const response = await documentService.deleteDocument(document.id);
+				await alertService.makeSuccessAlert(response);
+				await getAllProjectDocument();
+			} else {
+				console.log('Penghapusan dibatalkan');
+			}
+		} catch (error) {
+			console.error('Fetch error:', error);
+			await alertService.makeErrorAlert(
+				error
+			);
+		}
+	}
 
 	function handleFileChange(event) {
 		const selectedFile = event.target.files[0];
@@ -37,6 +61,7 @@
 		console.log(selectedFile.type);
 		if (selectedFile && selectedFile.type === 'application/pdf') {
 			file = selectedFile;
+			fileName = selectedFile.name
 			console.log('File selected:', file);
 		} else {
 			file = null;
@@ -60,13 +85,13 @@
 
 	async function handleAddDocument(event) {
 		isLoadingProgress = true;
-		if (fileName === '' || !file) {
+		if (documentName === '' || !file) {
 			invalidProgress = true;
 			return;
 		}
 		event.preventDefault();
 		const formData = new FormData();
-		formData.append('document_name', fileName);
+		formData.append('document_name', documentName);
 		formData.append('document', file);
 		try {
 			const response = await documentService.addDocument(formData, $selectedProject.id);
@@ -82,7 +107,8 @@
 	}
 
 	function handleTambahDokumen() {
-		fileName = '';
+		fileName = 'No File Selected';
+		documentName = '';
 		file = null;
 	}
 </script>
@@ -221,16 +247,26 @@
 									' ' +
 									document.date_uploaded.split(' ')[2]}</td
 							>
-							<td
-								><a
-									class="btn btn-info-light p-2"
+							<td>
+							<div class="row">
+								<a
+									class="btn btn-info-light p-2 col-md-10"
 									href={document.path}
 									target="_blank"
 									rel="noopener noreferrer"
 								>
 									Download
-								</a></td
-							>
+								</a>
+								<div class="col-md-2 align-content-center">
+									<img
+										alt="delete"
+										src="image/trush-square.png"
+										style="cursor: pointer"
+										on:click={() => handleDelete(document)}
+									/>
+								</div>
+							</div>
+							</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -248,33 +284,42 @@
 						<div class="mb-3">
 							<label
 								class="form-label small fw-semibold text-primary container-fluid"
-								style="margin-left: -0.8rem">File Name</label
+								style="margin-left: -0.8rem">Document Name</label
 							>
 							<div class="input-group form-control" style="border-width: 1; border-color: #FFC130">
 								<input
 									type="text"
 									class="form-control border-0"
-									placeholder="Current"
-									bind:value={fileName}
+									placeholder="Document Name"
+									bind:value={documentName}
 								/>
 							</div>
 							<div class="mb-3">
 								<label class="form-label small fw-semibold text-primary mt-3">Document</label><br />
-								<button
-									type="button"
-									on:click={() => {
+								<div class="row">
+									<button
+										type="button"
+										on:click={() => {
 										document.getElementById('file').click();
 									}}
-									class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3"
-									style="min-height: 2.5rem; padding: 0.5rem 1rem;"
-								>
-									<img
-										src="image/document-upload.png"
-										alt="Edit Icon"
-										class="new-project-icon me-2"
+										class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-6 col-sm-12"
+										style="min-height: 2.5rem; padding: 0.5rem 1rem;"
+									>
+										<img
+											src="image/document-upload.png"
+											alt="Edit Icon"
+											class="new-project-icon me-2"
+										/>
+										Select File
+									</button>
+									<input
+										class="border-0 col-md-6 col-sm-12 mb-2"
+										type="text"
+										readonly
+										id="fileNames"
+										bind:value={fileName}
 									/>
-									Select File
-								</button>
+								</div>
 								<input
 									class="visually-hidden"
 									type="file"
@@ -331,14 +376,14 @@
 					<div class="mb-3">
 						<label
 							class="form-label small fw-semibold text-primary container-fluid"
-							style="margin-left: -0.8rem">File Name</label
+							style="margin-left: -0.8rem">Document Name</label
 						>
 						<div class="input-group form-control" style="border-width: 1; border-color: #FFC130">
 							<input
 								type="text"
 								class="form-control border-0"
 								placeholder="Current"
-								bind:value={fileName}
+								bind:value={documentName}
 							/>
 						</div>
 						<div class="mb-3">
@@ -348,7 +393,7 @@
 								on:click={() => {
 									document.getElementById('file').click();
 								}}
-								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3"
+								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-6 col-sm-12"
 								style="min-height: 2.5rem; padding: 0.5rem 1rem;"
 							>
 								<img

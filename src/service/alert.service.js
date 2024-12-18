@@ -17,14 +17,17 @@ class AlertService {
 			text: `${error.message ?? error}`
 		});
 	};
-	async makeConfirmationAlert(title, confirmButtonText) {
+	async makeConfirmationAlert(title, confirmButtonText, value) {
+		let confirm;
 		await Swal.fire({
 			title: title,
 			showCancelButton: true,
 			confirmButtonText: confirmButtonText,
 		}).then(async (result) => {
-			return result.isConfirmed
+			// return  result.isConfirmed;
+			confirm = result.isConfirmed;
 		});
+		return confirm;
 	}
 	async makeConfirmationDeleteAlert(title, confirmButtonText) {
 		const result = await Swal.fire({

@@ -24,7 +24,6 @@
 		try {
 			isLoadingFetch.set(true);
 			const response = await projectService.fetchProjects();
-			console.log(response);
 			if (response) {
 				projectList.set(response);
 				selectedProject.set(response[0] ?? null);
@@ -36,13 +35,16 @@
 		}
 	}
 	let projectDatas = [];
+
 	onMount(() => {
-		setProgress(getProgressBarPercentage($selectedProject));
+		selectProject($selectedProject);
 		projectDatas = $projectList;
 	});
 	function selectProject(project) {
 		selectedProject.set(project);
 		setProgress(getProgressBarPercentage(project));
+		aoiFileName = project.aoiFileName ?? "No File Selected"
+		rencanaFileName = project.titikKontrolFileName ?? "No File Selected"
 	}
 	function setProgress(value) {
 		const circle = document.getElementById('circleProgress');
@@ -83,6 +85,8 @@
 	let endDate = '';
 	let aoi = null;
 	let rencana = null;
+	let aoiFileName = "No File Selected";
+	let rencanaFileName = "No File Selected";
 	let gps_current = 0;
 	let gps_total = 0;
 	let uav_current = 0;
@@ -91,13 +95,12 @@
 	let process_total = 0;
 	function handleFileChangeAoi(event) {
 		const selectedFile = event.target.files[0];
-		console.log(selectedFile);
-		console.log(selectedFile.type);
 		if (
 			(selectedFile && selectedFile.type === 'application/zip') ||
 			selectedFile.type === 'application/x-zip-compressed'
 		) {
 			aoi = selectedFile;
+			aoiFileName = selectedFile.name;
 			console.log('File selected:', aoi);
 		} else {
 			aoi = null;
@@ -111,6 +114,7 @@
 			selectedFile.type === 'application/x-zip-compressed'
 		) {
 			rencana = selectedFile;
+			rencanaFileName = selectedFile.name;
 			console.log('File selected:', rencana);
 		} else {
 			rencana = null;
@@ -158,7 +162,19 @@
 		formData.append('start_date', startDate);
 		formData.append('deadline_date', endDate);
 		formData.append('aoi', aoi);
+		if (aoiFileName === "No File Selected"){
+			formData.append('aoiFileName', '')
+		}
+		else {
+			formData.append('aoiFileName', aoiFileName)
+		}
 		formData.append('rencana_titik_control', rencana);
+		if (rencanaFileName === "No File Selected"){
+			formData.append('titikKontrolFileName', '')
+		}
+		else {
+			formData.append('titikKontrolFileName', rencanaFileName)
+		}
 
 		if ($isUpdate) {
 			document.getElementById('closeBtn').click();
@@ -208,6 +224,14 @@
 		document.getElementById('modal-open').click();
 	}
 
+	function removeAoiFile() {
+		aoiFileName = 'No File Selected';
+		aoi = null;
+	}
+	function removeRencanaFile() {
+		rencanaFileName = 'No File Selected';
+		rencana = null;
+	}
 	async function handleDelete() {
 		try {
 			const response = await projectService.deleteProjectData($selectedProject.id);
@@ -725,7 +749,7 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										placeholder="Current"
 										bind:value={gps_current}
@@ -738,7 +762,7 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
@@ -758,7 +782,7 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										placeholder="Current"
 										bind:value={uav_current}
@@ -771,7 +795,7 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
@@ -792,7 +816,7 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										placeholder="Current"
 										bind:value={process_current}
@@ -805,7 +829,7 @@
 									style="border-width: 1; border-color: #FFC130"
 								>
 									<input
-										type="text"
+										type="number"
 										class="form-control border-0"
 										style="padding: 0.8rem;"
 										disabled={!$userData.role.includes('admin')}
@@ -955,17 +979,34 @@
 					<div class="mb-3">
 						<label class="form-label small fw-semibold text-primary">Area of Interest (AOI)</label
 						><br />
-						<button
-							type="button"
-							on:click={() => {
+						<div class="row">
+							<button
+								type="button"
+								on:click={() => {
 								document.getElementById('aoiFile').click();
 							}}
-							class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3"
-							style="min-height: 2.5rem; padding: 0.5rem 1rem;"
-						>
-							<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
-							Select File
-						</button>
+								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-5 col-sm-12"
+								style="min-height: 2.5rem; padding: 0.5rem 1rem;"
+							>
+								<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
+								Select File
+							</button>
+							<input
+								class="border-0 col-md-5 col-sm-12 mb-2"
+								type="text"
+								readonly
+								id="aoiFileName"
+								bind:value={aoiFileName}
+							/>
+							<div class="col-md-1 col-sm-12 pt-2 {aoiFileName === 'No File Selected'? 'visually-hidden' : ''}">
+								<img
+									alt="delete"
+									src="image/trush-square.png"
+									style="cursor: pointer"
+									on:click={removeAoiFile}
+								/>
+							</div>
+						</div>
 						<input
 							class="visually-hidden"
 							type="file"
@@ -977,17 +1018,34 @@
 					<div class="mb-3">
 						<label class="form-label small fw-semibold text-primary">Rencana Titik Kontrol</label
 						><br />
-						<button
-							type="button"
-							on:click={() => {
+						<div class="row">
+							<button
+								type="button"
+								on:click={() => {
 								document.getElementById('rencanaFile').click();
 							}}
-							class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3"
-							style="min-height: 2.5rem; padding: 0.5rem 1rem;"
-						>
-							<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
-							Select File
-						</button>
+								class="btn btn-info-light text-start mt-1 d-flex align-items-center my-3 col-md-5 col-sm-12"
+								style="min-height: 2.5rem; padding: 0.5rem 1rem;"
+							>
+								<img src="image/document-upload.png" alt="Edit Icon" class="new-project-icon me-2" />
+								Select File
+							</button>
+							<input
+								class="border-0 col-md-5 col-sm-12 mb-2"
+								type="text"
+								readonly
+								id="rencanaFileName"
+								bind:value={rencanaFileName}
+							/>
+							<div class="col-md-1 col-sm-12 text-center pt-2 {rencanaFileName === 'No File Selected'? 'visually-hidden' : ''}">
+								<img
+									alt="delete"
+									src="image/trush-square.png"
+									style="cursor: pointer"
+									on:click={removeRencanaFile}
+								/>
+							</div>
+						</div>
 						<input
 							class="visually-hidden"
 							type="file"

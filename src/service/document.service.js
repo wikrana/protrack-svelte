@@ -34,7 +34,7 @@ class DocumentService {
 			}
 	};
 
-	async deleteProjectData(id) {
+	async deleteDocument(id) {
 			const token = tokenService.getToken();
 			const response = await fetch(`${BASE_URL}/project/delete-document/${id}`, {
 				method: 'DELETE',

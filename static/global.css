@@ -200,6 +200,22 @@ iframe {
 	font-weight: bold !important;
 	color: #495057 !important;
 }
+/* For Chrome, Safari, Edge, and Opera */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* For Firefox */
+input[type="number"] {
+	-moz-appearance: textfield;
+}
+
+/* Optional: General input styling */
+input[type="number"] {
+	appearance: textfield;
+}
 
 /* Mobile Specific Styles */
 @media (max-width: 800px) {
