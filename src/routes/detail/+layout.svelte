@@ -243,7 +243,7 @@
 										type="date"
 										id="start"
 										required={!$isUpdate}
-										on:change={handleStartDate}
+										on:input={handleStartDate}
 									/>
 								</div>
 							</div>
@@ -279,7 +279,7 @@
 										type="date"
 										id="start"
 										required={!$isUpdate}
-										on:change={handleEndDate}
+										on:input={handleEndDate}
 									/>
 								</div>
 							</div>
@@ -342,7 +342,7 @@
 							type="file"
 							id="aoiFile"
 							accept=".zip"
-							on:change={handleFileChangeAoi}
+							on:input={handleFileChangeAoi}
 						/>
 					</div>
 					<div class="mb-3">
@@ -385,7 +385,7 @@
 							type="file"
 							id="rencanaFile"
 							accept=".zip"
-							on:change={handleFileChangeRencana}
+							on:input={handleFileChangeRencana}
 						/>
 					</div>
 					<a

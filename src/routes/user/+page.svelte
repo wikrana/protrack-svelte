@@ -207,6 +207,8 @@
 			data.date_created.toLowerCase().includes(searchQuery.toLowerCase())
 		);
 	}
+
+	let isPasswordVisible = false;
 </script>
 
 <div class="container-fluid  p-lg-5">
@@ -312,13 +314,15 @@
 								</div>
 							{/if}
 						{/if}
-						<div on:click={() => handleDelete(user)}>
-							<img
-								alt="delete"
-								src="image/trush-square.png"
-								style="cursor: pointer; margin-top: -2.5rem;height: 1.5rem;width: 1.5rem"
-							/>
-						</div>
+						{#if index !== 0}
+							<div on:click={() => handleDelete(user)}>
+								<img
+									alt="delete"
+									src="image/trush-square.png"
+									style="cursor: pointer; margin-top: -2.5rem;height: 1.5rem;width: 1.5rem"
+								/>
+							</div>
+						{/if}
 					</div>
 				</div>
 				<div class="project-card-body">
@@ -564,14 +568,13 @@
 					<div class="mb-3">
 						<label class="form-label small fw-semibold text-primary container-fluid">Password</label
 						>
-						<div class="input-group form-control" style="border-width: 1; border-color: #FFC130">
-							<input
-								required={!isUpdate}
-								type="password"
-								class="form-control border-0"
-								placeholder="Password"
-								bind:value={password}
-							/>
+						<div class="input-group form-control container-fluid" style="border-width: 1; border-color: #FFC130">
+							<div class="border-0 d-flex justify-content-center align-items-center container-fluid row" style="margin-left: -1rem">
+								<input type={isPasswordVisible ? "text" : "password"} class="form-control border-0 col" placeholder="Masukkan Password" bind:value={password}/>
+								<button on:click={() => (isPasswordVisible = !isPasswordVisible)} class="border-0 bg-transparent col-auto" style="margin-right: -2.5rem">
+									<Icon icon={isPasswordVisible ? "mdi:eye-outline" : "mdi:eye-off-outline"} width="24" height="24" />
+								</button>
+							</div>
 						</div>
 					</div>
 				</div>

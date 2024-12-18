@@ -208,6 +208,8 @@
 		isLoadingProgress = false;
 	}
 	export function handleUpdating() {
+		document.getElementById('start').max = null;
+		document.getElementById('end').min = null;
 		isUpdate.set(true);
 		projectName = $selectedProject.project_name;
 		startDate = convertToIndonesianDate($selectedProject.start_date);
@@ -219,6 +221,8 @@
 		document.getElementById('modal-open').click();
 	}
 	function handleCreating() {
+		document.getElementById('start').max = null;
+		document.getElementById('end').min = null;
 		isUpdate.set(false);
 		projectName = '';
 		startDate = '';
@@ -367,7 +371,7 @@
 					type="text"
 					class="form-control border-0"
 					placeholder="Search project here"
-					on:change={search}
+					on:input={search}
 				/>
 			</div>
 			<div
@@ -476,7 +480,7 @@
 		</div>
 
 		<div class="col-md-9 p-0 mobile-view-gone">
-			<div class="map-container p-0" style="margin-top: -0.05rem">
+			<div class="map-container p-0" style="margin-top: -0.05rem; margin-left: 0.1rem">
 				{#if $selectedProject}
 					<iframe
 						src="https://gspi-protrack.my.id/api/maps?id={$selectedProject.id}"
@@ -925,7 +929,7 @@
 										type="date"
 										id="start"
 										required={!$isUpdate}
-										on:change={handleStartDate}
+										on:input={handleStartDate}
 									/>
 								</div>
 							</div>
@@ -959,9 +963,9 @@
 									<input
 										style="border: 0; background: transparent; width: 100%;"
 										type="date"
-										id="start"
+										id="end"
 										required={!$isUpdate}
-										on:change={handleEndDate}
+										on:input={handleEndDate}
 									/>
 								</div>
 							</div>
@@ -1022,7 +1026,7 @@
 							type="file"
 							id="aoiFile"
 							accept=".zip"
-							on:change={handleFileChangeAoi}
+							on:input={handleFileChangeAoi}
 						/>
 					</div>
 					<div class="mb-3">
@@ -1065,7 +1069,7 @@
 							type="file"
 							id="rencanaFile"
 							accept=".zip"
-							on:change={handleFileChangeRencana}
+							on:input={handleFileChangeRencana}
 						/>
 					</div>
 					<a

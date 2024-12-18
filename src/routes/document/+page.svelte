@@ -219,7 +219,9 @@
 									class="text-primary btn btn-info-light col ms-5"
 									target="_blank"><b>Download</b></a
 								>
-								<div class="col-auto align-content-center">
+								<div class="col-auto align-content-center
+								{!$userData.role.includes('admin') ? 'visually-hidden': ''}"
+								>
 									<img
 										alt="delete"
 										src="image/trush-square.png"
@@ -273,7 +275,9 @@
 								>
 									Download
 								</a>
-								<div class="col-md-2 align-content-center">
+								<div class="col-md-2 align-content-center
+								{!$userData.role.includes('admin') ? 'visually-hidden': ''}"
+								>
 									<img
 										alt="delete"
 										src="image/trush-square.png"
@@ -341,7 +345,7 @@
 									type="file"
 									id="file"
 									accept=".pdf"
-									on:change={handleFileChange}
+									on:input={handleFileChange}
 								/>
 							</div>
 						</div>
@@ -433,7 +437,7 @@
 								type="file"
 								id="file"
 								accept=".pdf"
-								on:change={handleFileChange}
+								on:input={handleFileChange}
 							/>
 						</div>
 					</div>
