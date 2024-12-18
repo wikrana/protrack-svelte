@@ -13,6 +13,7 @@
 	let rencana = null;
 	let aoiFileName = "No File Selected";
 	let rencanaFileName = "No File Selected";
+	let isDeleteProject = false;
 	export function handleUpdating() {
 		document.getElementById('start').max = null;
 		document.getElementById('end').min = null;
@@ -157,15 +158,18 @@
 		}
 	}
 	async function handleDelete() {
+		isDeleteProject = true;
 		try {
 			const response = await projectService.deleteProjectData($selectedProject.id);
 			const modalBackdrop = document.querySelector('.modal-backdrop');
 			if (modalBackdrop) {
 				modalBackdrop.remove();
 			}
+			isDeleteProject = false;
 			await alertService.makeSuccessAlert(response);
 			await getAllProducts();
 		} catch (error) {
+			isDeleteProject = false;
 			const modalBackdrop = document.querySelector('.modal-backdrop');
 			if (modalBackdrop) {
 				modalBackdrop.remove();
@@ -404,10 +408,13 @@
 					</div>
 					<a
 						class="text-danger fw-semibold
-								{!$userData.role.includes('admin') || !$isUpdate ? 'visually-hidden' : ''}"
+								{!$userData.role.includes('admin') || !$isUpdate || isDeleteProject ? 'visually-hidden' : ''}"
 						on:click={handleDelete}
 						style="cursor: pointer">Delete Project</a
 					>
+					<div class="spinner-border text-danger {!isDeleteProject ? 'visually-hidden' : ''}" role="status">
+						<span class="sr-only"></span>
+					</div>
 				</div>
 				<div class="modal-footer">
 					<button

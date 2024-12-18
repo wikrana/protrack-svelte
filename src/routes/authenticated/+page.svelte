@@ -41,10 +41,12 @@
 		projectDatas = $projectList;
 	});
 	function selectProject(project) {
-		selectedProject.set(project);
-		setProgress(getProgressBarPercentage(project));
-		aoiFileName = project.aoiFileName ?? "No File Selected"
-		rencanaFileName = project.titikKontrolFileName ?? "No File Selected"
+		if (project){
+			selectedProject.set(project);
+			setProgress(getProgressBarPercentage(project));
+			aoiFileName = project.aoiFileName ?? "No File Selected"
+			rencanaFileName = project.titikKontrolFileName ?? "No File Selected"
+		}
 	}
 	function setProgress(value) {
 		const circle = document.getElementById('circleProgress');
@@ -251,6 +253,7 @@
 		rencana = null;
 	}
 	async function handleDelete() {
+		isDeleteProject = true;
 		try {
 			const response = await projectService.deleteProjectData($selectedProject.id);
 
@@ -259,6 +262,7 @@
 			if (modalBackdrop) {
 				modalBackdrop.remove();
 			}
+			isDeleteProject = false;
 
 			// Tutup modal
 			document.getElementById('closeBtn').click();
@@ -266,6 +270,7 @@
 			await alertService.makeSuccessAlert(response);
 			await getAllProducts();
 		} catch (error) {
+			isDeleteProject = false;
 			// Hapus backdrop jika terjadi error
 			const modalBackdrop = document.querySelector('.modal-backdrop');
 			if (modalBackdrop) {
@@ -326,6 +331,7 @@
 	}
 
 	let currentDate = formatDateDDMMYYYY(getCurrentDate());
+	let isDeleteProject = false;
 </script>
 
 <div class="container-fluid overflow-hidden">
@@ -495,8 +501,12 @@
 						style="min-height: 50vh"
 					></iframe>
 				{:else}
-					<p>No Maps To Show</p>
+					<div class="d-flex justify-content-center align-items-center container-fluid bg-white overflow-hidden" style="min-height: 100vh; min-width: 100vw">
+						<p class="text-primary" style="margin-right: 25vw">Belum Ada Project</p>
+					</div>
+
 				{/if}
+				{#if $selectedProject}
 				<div
 					class="project-card-header"
 					style="margin-top: -0.4rem; font-size: 2rem; margin-left: 0.05rem"
@@ -515,7 +525,9 @@
 						/>
 					</div>
 				</div>
+					{/if}
 			</div>
+			{#if $selectedProject}
 			<div class="card">
 				<div class="card-body" style="min-height: 36vh">
 					<div class="container-fluid p-0 m-0">
@@ -725,6 +737,7 @@
 					</div>
 				</div>
 			</div>
+			{/if}
 		</div>
 	</div>
 </div>
@@ -1082,10 +1095,13 @@
 					</div>
 					<a
 						class="text-danger fw-semibold
-								{!$userData.role.includes('admin') || !$isUpdate ? 'visually-hidden' : ''}"
+								{!$userData.role.includes('admin') || !$isUpdate || isDeleteProject ? 'visually-hidden' : ''}"
 						on:click={handleDelete}
 						style="cursor: pointer">Delete Project</a
 					>
+					<div class="spinner-border text-danger {!isDeleteProject ? 'visually-hidden' : ''}" role="status">
+						<span class="sr-only"></span>
+					</div>
 				</div>
 				<div class="modal-footer">
 					<button
