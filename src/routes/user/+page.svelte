@@ -269,7 +269,6 @@
 		{#each userDatas as user, index}
 			<div class="project-card mb-2">
 				<div class="project-card-header {user.isActivated ? 'bg-primary' : 'bg-inactive'}">
-					{#if index !== 0}
 					<img
 						alt="edit"
 						src="image/edit-user-header.png"
@@ -277,7 +276,6 @@
 						style="cursor: pointer;"
 						on:click={() => handleUpdate(user)}
 					/>
-						{/if}
 					<span class="mt-1" style="color: #FFEFC4 !important;">{user.name}</span>
 					<div
 						class="container-fluid d-flex justify-content-end align-items-start text-end m-0 p-0"
@@ -451,29 +449,30 @@
 									user.date_created.split(' ')[2]}</td
 							>
 							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">
-								{#if index !== 0}
 									<div class="row gap-2 container-fluid ">
 										<div class="col-2">
-											{#if user.isActivated}
-												<div on:click={() => handleActivator(false, user.id)}>
-													{#if loadingActivationUserId === user.id}
-														<div class="spinner-border spinner-border-sm" role="status">
-															<span class="sr-only"></span>
-														</div>
-													{:else}
-														<img src="image/user-remove.png" style="cursor: pointer" alt="deactivate" />
-													{/if}
-												</div>
-											{:else}
-												<div on:click={() => handleActivator(true, user.id)}>
-													{#if loadingActivationUserId === user.id}
-														<div class="spinner-border spinner-border-sm" role="status">
-															<span class="sr-only"></span>
-														</div>
-													{:else}
-														<img src="image/user-tick.png" style="cursor: pointer" alt="activate" />
-													{/if}
-												</div>
+											{#if index !== 0}
+												{#if user.isActivated}
+													<div on:click={() => handleActivator(false, user.id)}>
+														{#if loadingActivationUserId === user.id}
+															<div class="spinner-border spinner-border-sm" role="status">
+																<span class="sr-only"></span>
+															</div>
+														{:else}
+															<img src="image/user-remove.png" style="cursor: pointer" alt="deactivate" />
+														{/if}
+													</div>
+												{:else}
+													<div on:click={() => handleActivator(true, user.id)}>
+														{#if loadingActivationUserId === user.id}
+															<div class="spinner-border spinner-border-sm" role="status">
+																<span class="sr-only"></span>
+															</div>
+														{:else}
+															<img src="image/user-tick.png" style="cursor: pointer" alt="activate" />
+														{/if}
+													</div>
+												{/if}
 											{/if}
 										</div>
 										<div class="col-2">
@@ -484,16 +483,17 @@
 												on:click={() => handleUpdate(user)}
 											/>
 										</div>
-										<div class="col-2">
-											<img
-												alt="delete"
-												src="image/trush-square.png"
-												style="cursor: pointer"
-												on:click={() => handleDelete(user)}
-											/>
-										</div>
+										{#if index !== 0}
+												<div class="col-2">
+													<img
+														alt="delete"
+														src="image/trush-square.png"
+														style="cursor: pointer"
+														on:click={() => handleDelete(user)}
+													/>
+												</div>
+										{/if}
 									</div>
-								{/if}
 							</td>
 						</tr>
 					{/each}
