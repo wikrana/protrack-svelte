@@ -138,7 +138,7 @@
 		name = user.name;
 		phone = user.phone;
 		email = user.email;
-		password = '';
+		password = user.password;
 		document.getElementById('modal-open-user-update').click();
 	}
 

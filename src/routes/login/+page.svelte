@@ -51,13 +51,14 @@
 						<img src="image/GSP_logo.webp" alt="Logo" style="max-height: 3rem;" />
 					</div>
 					<!-- Illustration Content -->
-					<div class="d-flex flex-column justify-content-center align-items-center h-100 text-center">
+					<div class="d-flex flex-column justify-content-center align-items-center text-center">
 						<img
 							src="image/login.png"
 							alt="Login Illustration"
 							class="img-fluid mb-4"
+							style="min-height: 70vh"
 						/>
-						<h2 class="fs-4 fw-bold">Start for free and get attractive offers.</h2>
+						<h2 class="fs-4 fw-bold" style="position: absolute;bottom: 3rem">Start for free and get attractive offers.</h2>
 					</div>
 				</div>
 
