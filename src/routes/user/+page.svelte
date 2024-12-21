@@ -281,7 +281,7 @@
 						class="container-fluid d-flex justify-content-end align-items-start text-end m-0 p-0"
 						style="height: 2rem"
 					>
-						{#if index !== 0}
+						{#if user.id !== 1}
 							{#if user.isActivated}
 								<div on:click={() => handleActivator(false, user.id)}>
 									{#if loadingActivationUserId === user.id}
@@ -312,7 +312,7 @@
 								</div>
 							{/if}
 						{/if}
-						{#if index !== 0}
+						{#if user.id !== 1}
 							<div on:click={() => handleDelete(user)}>
 								<img
 									alt="delete"
@@ -451,7 +451,7 @@
 							<td class="p-3 {user.isActivated ? '' : 'bg-inactive-desktop'}">
 									<div class="row gap-2 container-fluid ">
 										<div class="col-2">
-											{#if index !== 0}
+											{#if user.id !== 1}
 												{#if user.isActivated}
 													<div on:click={() => handleActivator(false, user.id)}>
 														{#if loadingActivationUserId === user.id}
@@ -483,7 +483,7 @@
 												on:click={() => handleUpdate(user)}
 											/>
 										</div>
-										{#if index !== 0}
+										{#if user.id !== 1}
 												<div class="col-2">
 													<img
 														alt="delete"
