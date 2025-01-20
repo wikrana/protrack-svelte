@@ -1,12 +1,26 @@
 <script>
 	// import 'bootstrap';
+	import flatpickr from "flatpickr";
+	import "flatpickr/dist/flatpickr.min.css"; // Include Flatpickr styles
+	let startDateCalendar;
+	let endDateCalendar;
+	const openStartDatePicker = () => {
+		if (startDateCalendar) {
+			startDateCalendar.open();
+		}
+	};
+	const openEndDatePicker = () => {
+		if (endDateCalendar) {
+			endDateCalendar.open();
+		}
+	};
 	import {
 		getRemainingDays,
 		convertToIndonesianDate,
 		formatDateDDMMYYYY
 	} from '../../helper/date.helper.js';
 	import Icon from '@iconify/svelte';
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { alertService } from '../../service/alert.service.js';
 	import { Messages } from '../../messages/messages.js';
 	import { projectService } from '../../service/project.service.js';
@@ -37,8 +51,27 @@
 	let projectDatas = [];
 
 	onMount(() => {
+		startDateCalendar = flatpickr("#datepickerstart", {
+			onChange: (selectedDates) => {
+				handleStartDate(selectedDates[0]); // Save the selected date
+			},
+		});
+		endDateCalendar = flatpickr("#datepickerend", {
+			onChange: (selectedDates) => {
+				handleEndDate(selectedDates[0]); // Save the selected date
+			},
+		});
 		selectProject($selectedProject);
 		projectDatas = $projectList;
+	});
+	// Cleanup Flatpickr instance when component is destroyed
+	onDestroy(() => {
+		if (endDateCalendar) {
+			endDateCalendar.destroy();
+		}
+		if (startDateCalendar) {
+			startDateCalendar.destroy();
+		}
 	});
 	function selectProject(project) {
 		if (project){
@@ -125,13 +158,18 @@
 		}
 	}
 	function handleStartDate(event) {
-		const date = event.target.value; // Format: yyyy-MM-dd
-		document.getElementById('end').min = event.target.value;
+		let date;
+		if (event){
+			date = event; // Format: yyyy-MM-dd
+		}
+		endDateCalendar.set("minDate", date);
 		startDate = convertToIndonesianDate(date);
 	}
-	function handleEndDate(event) {
-		const date = event.target.value; // Format: yyyy-MM-dd
-		document.getElementById('start').max = event.target.value;
+	function handleEndDate(event) {let date;
+		if (event){
+			date = event; // Format: yyyy-MM-dd
+		}
+		startDateCalendar.set("maxDate", date);
 		endDate = convertToIndonesianDate(date);
 	}
 	async function handleSubmit(event) {
@@ -210,16 +248,14 @@
 		isLoadingProgress = false;
 	}
 	export function handleUpdating() {
-		document.getElementById('start').max = null;
-		document.getElementById('end').min = null;
-		document.getElementById('end').value = null;
-		document.getElementById('start').value = null;
 		document.getElementById('aoiFile').value = null;
 		document.getElementById('rencanaFile').value = null;
 		isUpdate.set(true);
 		projectName = $selectedProject.project_name;
 		startDate = convertToIndonesianDate($selectedProject.start_date);
+		startDateCalendar.set("maxDate", $selectedProject.deadline_date);
 		endDate = convertToIndonesianDate($selectedProject.deadline_date);
+		endDateCalendar.set("minDate", $selectedProject.start_date);
 		aoiFileName = $selectedProject.aoiFileName ?? "No File Selected";
 		rencanaFileName = $selectedProject.titikKontrolFileName ?? "No File Selected";
 		aoi = null;
@@ -227,10 +263,10 @@
 		document.getElementById('modal-open').click();
 	}
 	function handleCreating() {
-		document.getElementById('start').max = null;
-		document.getElementById('end').min = null;
-		document.getElementById('end').value = null;
-		document.getElementById('start').value = null;
+		endDateCalendar.set("minDate", null);
+		endDateCalendar.clear();
+		startDateCalendar.set("maxDate", null);
+		startDateCalendar.clear();
 		document.getElementById('aoiFile').value = null;
 		document.getElementById('rencanaFile').value = null;
 		isUpdate.set(false);
@@ -941,17 +977,20 @@
 						><br />
 						<div class="row">
 							<div class="col-auto">
+								<input id="datepickerstart" type="text" class="visually-hidden" />
 								<div
 									class="input-group form-control bg-info-light"
 									style="max-width: 2.8rem;height: 3rem; border-width: 1; border-color: #FFC130"
+									on:click={openStartDatePicker}
 								>
-									<input
-										style="border: 0; background: transparent; width: 100%;"
-										type="date"
-										id="start"
-										required={!$isUpdate}
-										on:input={handleStartDate}
-									/>
+									<img src="image/calendar-2.png" alt="Select A Date" class="w-auto h-75" style="margin-left: -0.2rem; margin-top: 0.25rem">
+<!--									<input-->
+<!--										style="border: 0; background: transparent; width: 100%;"-->
+<!--										type="date"-->
+<!--										id="start"-->
+<!--										required={!$isUpdate}-->
+<!--										on:input={handleStartDate}-->
+<!--									/>-->
 								</div>
 							</div>
 							<div class="col overflow-hidden" style="margin-left: -1rem">
@@ -977,17 +1016,20 @@
 						><br />
 						<div class="row">
 							<div class="col-auto">
+								<input id="datepickerend" type="text" class="visually-hidden" />
 								<div
 									class="input-group form-control bg-info-light"
 									style="max-width: 2.8rem;height: 3rem; border-width: 1; border-color: #FFC130"
+									on:click={openEndDatePicker}
 								>
-									<input
-										style="border: 0; background: transparent; width: 100%;"
-										type="date"
-										id="end"
-										required={!$isUpdate}
-										on:input={handleEndDate}
-									/>
+									<img src="image/calendar-2.png" alt="Select A Date" class="w-auto h-75" style="margin-left: -0.2rem; margin-top: 0.25rem">
+<!--									<input-->
+<!--										style="border: 0; background: transparent; width: 100%;"-->
+<!--										type="date"-->
+<!--										id="end"-->
+<!--										required={!$isUpdate}-->
+<!--										on:input={handleEndDate}-->
+<!--									/>-->
 								</div>
 							</div>
 							<div class="col overflow-hidden" style="margin-left: -1rem">
