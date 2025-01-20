@@ -9,6 +9,16 @@ class AlertService {
 			showConfirmButton: false,
 			timer: 1500
 		});
+		// Remove any lingering modal-backdrop element
+		const modalBackdrop = document.querySelector('.modal-backdrop');
+		if (modalBackdrop) {
+			modalBackdrop.remove();
+		}
+
+		// Reset the body's overflow property
+		document.body.style.overflow = '';
+		document.body.style.paddingRight = '';
+		document.documentElement.style.overflow = '';
 	};
 	async makeErrorAlert(error) {
 		await Swal.fire({
@@ -16,8 +26,18 @@ class AlertService {
 			title: "Error",
 			text: `${error.message ?? error}`
 		});
+		// Remove any lingering modal-backdrop element
+		const modalBackdrop = document.querySelector('.modal-backdrop');
+		if (modalBackdrop) {
+			modalBackdrop.remove();
+		}
+
+		// Reset the body's overflow property
+		document.body.style.overflow = '';
+		document.body.style.paddingRight = '';
+		document.documentElement.style.overflow = '';
 	};
-	async makeConfirmationAlert(title, confirmButtonText, value) {
+	async makeConfirmationAlert(title, confirmButtonText) {
 		let confirm;
 		await Swal.fire({
 			title: title,
@@ -27,6 +47,16 @@ class AlertService {
 			// return  result.isConfirmed;
 			confirm = result.isConfirmed;
 		});
+		// Remove any lingering modal-backdrop element
+		const modalBackdrop = document.querySelector('.modal-backdrop');
+		if (modalBackdrop) {
+			modalBackdrop.remove();
+		}
+
+		// Reset the body's overflow property
+		document.body.style.overflow = '';
+		document.body.style.paddingRight = '';
+		document.documentElement.style.overflow = '';
 		return confirm;
 	}
 	async makeConfirmationDeleteAlert(title, confirmButtonText) {
@@ -38,6 +68,16 @@ class AlertService {
 			cancelButtonText: "Batal",
 			reverseButtons: true,
 		});
+		// Remove any lingering modal-backdrop element
+		const modalBackdrop = document.querySelector('.modal-backdrop');
+		if (modalBackdrop) {
+			modalBackdrop.remove();
+		}
+
+		// Reset the body's overflow property
+		document.body.style.overflow = '';
+		document.body.style.paddingRight = '';
+		document.documentElement.style.overflow = '';
 		return result.isConfirmed; // Mengembalikan true jika dikonfirmasi
 	}
 }
